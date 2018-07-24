@@ -1,1 +1,1 @@
-Welcome to the BCOO wiki!
+Welcome to the Bitconch wiki!

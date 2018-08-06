@@ -41,7 +41,7 @@ We begin in Section 2 with a descnption of the single-fault case. Section 3 is c
 
 Problems similar to the one considered here have been studied by Davies and Wakerly 
 
-2. The Single-Fault Case
+## 2. The Single-Fault Case
 
 In order to give the reader a feeling for the problem, we begin with a procedure for obtaining interactive consistency in the simple case of m = l, n = 4. The procedure consists of an exchange of messages, followed by the computation of the interactive consistency vector on the basis of the results of the exchange.
 
@@ -52,7 +52,7 @@ The exchange having been completed, each nonfaulty processor p records its priva
 
 To see that this procedure assures interactive consistency, first note that if q is nonfaulty, p will receive Vq both from q and from the other nonfaulty processor(s). Thus p will record Vq for q as desired. Now suppose q is faulty. We must show only that p and the other two nonfaulty processors record the same value for q. If every nonfaulty processor records NIL, we are done. Otherwise, some nonfaulty processor, say p, records a non-NIL value v, having received v from at least two other processors. Now if p received v from both of the other nonfaulty processors, each other nonfaulty processor must receive v from every processor other than p (and possibly from p as well); every nonfaulty processor will thus record v. Otherwise, p must have received v from all processors other than some other nonfaulty processor p'. In this case p' received v from all processors other than q (so p' records v), and all other nonfaulty processors received Y from all processors other than p'. All nonfaulty processors therefore record v as required.
 
-3. A Procedurefor n 2 3m + I
+## 3. A Procedurefor n 2 3m + I
 
 Recall that the procedure given in the last section requires two rounds of information exchange, the first consisting of communications of the form "my private value is" and the second consisting of communications of the form "processor x told me his private value is ' In the general case of m faults, m + I rounds are required. In order to describe the algorithm, it will be convenient to characterize this exchange of messages in a more formal way.
 
@@ -84,7 +84,7 @@ for each string w of length Sm over P — (q). By the induction hypothesis, this
 
 In the one remaining case, both p and p' exit at step (2). In this case both recurse and must, by the induction hypothesis, compute exactly the same vector, and hence the same value for q. Q.E.D.
 
-4. Proof of Impossibilityfor n < 3m + I
+## 4. Proof of Impossibilityfor n < 3m + I
 
 The procedure of the last section guarantees interactive consistency only if n 2 3m + l. In this section it is shown that the 3m + I bound is tight. We will prove not only that it is impossible to assure interactive consistency for n < 3m + I with m + I rounds of information exchange, but also that it is impossible, even allowing an infinite number of rounds of exchange (i.e., using scenarios mapping from all nonempty strings over P to V).
 
@@ -125,7 +125,7 @@ It then follows from the definition of interactive consistency that for any a e 
  
 V = a(c) = Fa(aa, C) = Fa(oa, C) = Fb@b, C) - Fb(ßb, C) - V', giving a contradiction. Q.E.D.
 
-5. An Algorithm Using Authenticators
+## 5. An Algorithm Using Authenticators
 
 The negative result of the last section depends strongly on the assumption that a faulty processor may refuse to pass on values it has received from other processors or may pass on fabricated values. This section addresses the situation in which the latter possibility is precluded. We will assume, in other words, that a faulty processor may "lie" about its own value and may refuse to relay values it has received, but may not relay altered values without betraying itself as faulty.
 In practice, this assumption can be satisfied to an arbitrarily high degree of probability using authenticators. An authenticator is a redundant augment to a data item that can be created, ideally, only by the originator of the data. A processor p constructs an authenticator for a data item d by calculating Ap[d], where Ap is some mapping known only top. It must be highly improbable that a processor q other than p can generate the authenticator Ap[d] for a given d. At the same time, it must be easy for q to check, for a given p, v, and d, that v = Ap[d ]. The problem of devising mappings with these properties is a cryptographic one. Methods for their constructions are discussed in [2] and [3]. For many applications in which faults are due to random errors rather than to malicious intelligence, any mappings that "suitably randomize" the data suffice.
@@ -146,7 +146,7 @@ To see that interactive consistency is assured, consider first the case in which
 
 If q is faulty, it suffices to show only that for each two nonfaulty processors p and p', Spq = Sp,q. So suppose v e Spq, i.e., v — cp(pwq) for some string w having no repetitions, with length Sm over P — (p, q). Ifp' occurs in w (say w — wp'H'2), then o(pwq) — o(p'w2q) by (ii); hence v = o(pwq) e Sp'q. Ifp' does not occur in w and w is of length <m, then PW is of length Snr, so v = c(pwq) — c(p'pwq) e Sp'q. Finally, ifp' does not occur in w and w is of length m, w must be of the form where r is nonfaulty, giving that v — o(pwq) — c(rw2q) (by (ii)) = c(p'rw2q) (by (i)) e Sp'q. In each case v e Sp,q. A symmetrical argument shows that if v e Sp'q, v e Spq. Hence Sp,q = Spq as required. Q.E.D.
 
-6. Conclusions
+## 6. Conclusions
 
 The problem of obtaining interactive consistency appears to be quite fundamental to the design of fault-tolerant systems in which executive control is distributed. In the SIFT [4) fault-tolerant computer under development at SRI, the need for an interactive consistency algorithm arises in at least three aspects of the design—synchronization of clocks, stabilization of input from sensors, and agreement on results of diagnostic tests. In the preliminary stages of the design of this system, it was naively assumed that simple majority voting schemes could be devised to treat these situations. The gradual realization that simple majorities are insufficient led to the results reported here.
 

@@ -20,7 +20,7 @@ Abstract. The consensus problem involves an asynchronous system of processes, so
 Categories and Subject Descriptors: C.2.2 [Computer-Communication Networks]: Network Protocolsprotocol architecture, C.2.4 [Computer-Communication Networks]: Distributed Systems-distributed applications; distributed databases; network operating systems; C.4 [Performance of Systems]: Reliability, Availability, and Serviceability; F. I .2 [Computation by Abstract Devices]: Modes of Computation— parallelism; H.2.4 [Database Management]: Systems—distributed systems; transaction processing General Terms: Algorithms, Reliability, Theory
 Additional Key Words and Phrases: Agreement problem, asynchronous system, Byzantine Generals problem, commit problem, consensus problem, distributed computing, fault tolerance, impossibility proof, reliability
 
-l. Introduction
+## l. Introduction
 
 The problem of reaching agreement among remote processes is one of the most fundamental problems in distributed computing and is at the core of many
 
@@ -51,7 +51,8 @@ whether or not a message was delivered to it (and if so, which one), and send an
 
 The asynchronous commit protocols in current use all seem to have a "window of vulnerability"—an interval of time during the execution of the algorithm in which the delay or inaccessibility of a single process can cause the entire algorithm to wait indefinitely. It follows from our impossibility result that every commit protocol has such a "window," confirming a widely believed tenet in the folklore.
 
-2. Consensus Protocols
+## 2. Consensus Protocols
+
 A consensus protocol P is an asynchronous system of N processes (N 2 2). Each process p has a one-bit input register XP, an output register Yp with values in {b, 0, l}, and an unbounded amount of internal storage. The values in the input and output registers, together with the program counter and internal storage, comprise the internal state. Initial states prescribe fixed starting values for all but the input register; in particular, the output register starts with value b. The states in which the output register has value 0 or I are distinguished as being decision states. p acts deterministically according to a transition function. The transition function cannot change the value of the output register once the process has reached a decision state; that is, the output register is "write-once." The entire system P is specified by the transition functions associated with each of the processes and the initial values of the input registers.
 
 Processes communicate by sending each other messages. A message is a pair (p, m), where p is the name of the destination process and m is a "message value" from a fixed universe M. The message system maintains a multiset, called the message buffer, of messages that have been sent but not yet delivered. It supports two abstract operations:
@@ -79,7 +80,7 @@ A process p is nonfaulty in a run provided that it takes infinitely many steps, 
 
 A run is a deciding run provided that some process reaches a decision state in that run. A consensus protocol P is totally correct in spite ofonefault if it is partially correct, and every admissible run is a deciding run. Our main theorem shows that every partially correct protocol for the consensus problem has some admissible run that is not a deciding run.
 
-3. Main Result
+## 3. Main Result
 
 THEOREM l. No consensus protocol is totally correct in spite ofone fault.
 
@@ -124,7 +125,7 @@ Let Co be a bivalent initial configuration whose existence is assured by Lemma 2
 
 Since each stage ends in a bivalent configuration, every stage in the construction of the infinite schedule succeeds. The resulting run is admissible, and no decision is ever reached. It follows that P is not totally correct. O
 
-4. Initially Dead Processes
+## 4. Initially Dead Processes
 
 In this section, we exhibit a protocol that solves the consensus problem for N processes as long as a majority of the processes are nonfaulty and no process dies during the execution of the protocol. No process knows in advance, however, which of the processes are initially dead and which are not.
 
@@ -143,15 +144,14 @@ Distributed
 
 THEOREM 2. There is a partially correct consensus protocol in which all nonfaulty processes always reach a decision, provided no processes die during its execution and a strict majority ofthe processes are alive initially.
 
-5. Conclusion
+## 5. Conclusion
 
 We have shown that a natural and important problem of fault-tolerant cooperative computing cannot be solved in a totally asynchronous model of computation. These results do not show that such problems cannot be "solved" in practice; rather, they point up the need for more refined models of distributed computing that better reflect realistic assumptions about processor and communication timings, and for less stringent requirements on the solution to such problems. (For example, termination might be required only with probability 1.) Subsequent to the original announcement of these results [121, progress has been made along both of these lines [1—4, 9, 10, 20, 25].
 
 ACKNOWLEDGMENT. The authors would like to thank John Guttag for helpful discussions during the initial phase of this work, Gene Stark for discussion of the results and a careful reading of the text. They also thank the referees for pointing out several places where the presentation needed improvement.
 
-REFERENCES
-
-l.     ATTIYA, C., DOLEV, D., AND GIL, J. Asynchronous Byzantine consensus. In Proceedings of the 3rd Annual ACM Symposium on Principles ofDistributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 119-133.
+## REFERENCES
+l.      ATTIYA, C., DOLEV, D., AND GIL, J. Asynchronous Byzantine consensus. In Proceedings of the 3rd Annual ACM Symposium on Principles of Distributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 119-133.
 
 2.	BEN-OR, M. Another advantage of free choice: Completely asynchronous agreement protocols. In Proceedings ofthe 2nd Annual ACM Symposium on Principles ofDistributed Computing (Montreal, Quebec, Canada, Aug. 17-19). ACM, New York, 1983, pp. 27-30.
 

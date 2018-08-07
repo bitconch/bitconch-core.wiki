@@ -79,6 +79,11 @@ Figure 4 shows an example Solidity contract and its F? translation. The only typ
 
 ### 2.2	An effect for detecting vulnerable patterns
 The example in Figure 4 illustrates two major pitfalls of Solidity programming. First, many contract writers fail to realize that send and its variants are not guaranteed to succeed (send returns a bool). This language feature is surprising for Solidity programmers because all other runtime errors (such as running out of gas or call stack overflows) trigger an exception. Such exceptions, including those triggered by throw, safely revert all transactions and all changes to the contract’s properties. This is not the case of send: the programmer needs to undo any side effects manually when it returns false, e.g. by writing if(!addr.send(x)) throw.
-The other pitfall illustrated in MyBank is reentrancy. Since transactions are also method calls, transferring funds to an-
+
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/4b13d7d3abcd071619bd4834882fccda95bc7c98/4-Figure4-1.png)
+
+Figure 4: A simple bank contract in Solidity translated to F?
+
+The other pitfall illustrated in MyBank is reentrancy. Since transactions are also method calls, transferring funds to another contract (either using send, or calling directly the fallback method) is a transfer of program control. In fact, MyBank suffers from a behavior similar to the one that allowed to drain TheDAO. Consider the malicious contract below:
 
 

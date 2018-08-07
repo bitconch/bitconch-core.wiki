@@ -505,18 +505,14 @@ therefore it is possible for a replica to commit requests
 out of order. This does not matter since it keeps the preprepare,
 prepare, and commit messages logged until the
 corresponding request can be executed.
-![](https://www.researchgate.net/profile/Danny_Dolev/publication/247649220/figure/fig1/AS:340613187817492@1458219920826/Normal-case-operation-of-the-Paxos-algorithm-when-f-1-Server-0-is-the-current-leader.png)
+
 
 Figure 1 shows the operation of the algorithm in the
 normal case of no primary faults. Replica 0 is the primary,
 replica 3 is faulty, and is the client.
-X
-request pre-prepare prepare commit reply
-C
-0
-1
-2
-3
+
+![](https://www.researchgate.net/profile/Danny_Dolev/publication/247649220/figure/fig1/AS:340613187817492@1458219920826/Normal-case-operation-of-the-Paxos-algorithm-when-f-1-Server-0-is-the-current-leader.png)
+
 Figure 1: Normal Case Operation
 
 **4.3 Garbage Collection**

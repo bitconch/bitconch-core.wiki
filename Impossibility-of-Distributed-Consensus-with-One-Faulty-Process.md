@@ -1,23 +1,23 @@
-# Impossibility of Distributed Consensus with One Faulty
+# Impossibility of Distributed Consensus with One Faulty Process
 
-## Process
-MICHAEL J. FISCHER
+**MICHAEL J. FISCHER**
 
 Yale University, New Haven, Connecticut
 
-NANCY A. LYNCH
+**NANCY A. LYNCH**
 
 Massachusetts Institute of Technology, Cambridge, Massachusetts
 
 AND
 
-MICHAEL S. PATERSON
+**MICHAEL S. PATERSON**
 
 University of Warwick, Coventry, England
 
 Abstract. The consensus problem involves an asynchronous system of processes, some of which may be unreliable. The problem is for the reliable processes to agree on a binary value. In this paper, it is shown that every protocol for this problem has the possibility of nontermination, even with only one faulty process. By way of contrast, solutions are known for the synchronous case, the "Byzantine Generals" problem.
 
 Categories and Subject Descriptors: C.2.2 [Computer-Communication Networks]: Network Protocolsprotocol architecture, C.2.4 [Computer-Communication Networks]: Distributed Systems-distributed applications; distributed databases; network operating systems; C.4 [Performance of Systems]: Reliability, Availability, and Serviceability; F. I .2 [Computation by Abstract Devices]: Modes of Computation— parallelism; H.2.4 [Database Management]: Systems—distributed systems; transaction processing General Terms: Algorithms, Reliability, Theory
+
 Additional Key Words and Phrases: Agreement problem, asynchronous system, Byzantine Generals problem, commit problem, consensus problem, distributed computing, fault tolerance, impossibility proof, reliability
 
 ## l. Introduction
@@ -25,7 +25,9 @@ Additional Key Words and Phrases: Agreement problem, asynchronous system, Byzant
 The problem of reaching agreement among remote processes is one of the most fundamental problems in distributed computing and is at the core of many
 
 Editing of this paper was performed by guest editor S. L. Graham. The Editor-in-Chief of JACM did not participate in the processing of the paper.
+
 This work was supported in part by the Office of Naval Research under Contract NOOO 14-82-K-OI 54, by the Office of Army Research under Contract DAAG29-79-C-0155, and by the National Science Foundation under Grants MCS-7924370 and MCS-8116678.
+
 This work was originally presented at the 2nd ACM Symposium on Principles of Database Systems, March 1983.
 Authors' present addresses: M. J. Fischer, Department of Computer Science, Yale University, P.O. Box 2158, Yale Station, New Haven, CT 06520; N. A. Lynch, Laboratory for Computer Science, Massachusetts Institute of Technology, 545 Technology Square, Cambridge, MA 02 139; M. S. Paterson, Department of Computer Science, University of Warwick, Coventry CV4 7AL, England
 Permission to copy without fee all or part of this material is granted provided that the copies are not made or distributed for direct commercial advantage, the ACM copyright notice and the title of the publication and its date appear, and notice is given that copying is by permission of the Association for Computing Machinery. To copy otherwise, or to republish, requires a fee and/or specific permission.
@@ -43,11 +45,10 @@ Reaching the type of agreement needed for the "commit" problem is straightforwar
 In this paper, we show the surprising result that no completely asynchronous consensus protocol can tolerate even a single unannounced process death. We do not consider Byzantine failures, and we assume that the message system is reliable— it delivers all messages correctly and exactly once. Nevertheless, even with these assumptions, the stopping of a single process at an inopportune time can cause any distributed commit protocol to fail to reach agreement. Thus, this important problem has no robust solution without further assumptions about the computing environment or still greater restrictions on the kind of failures to be tolerated!
 
 Crucial to our proof is that processing is completely asynchronous; that is, we make no assumptions about the relative speeds of processes or about the delay time in delivering a message. We also assume that processes do not have access to synchronized clocks, so algorithms based on time-outs, for example, cannot be used. (In particular, the solutions in [6] are not applicable.) Finally, we do not postulate the ability to detect the death of a process, so it is impossible for one process to tell whether another has died (stopped entirely) or is just running very slowly.
+
 Our impossibility result applies to even a very weak form of the consensus problem. Assume that every process starts with an initial value in {0, I A nonfaulty process decides on a value in {0, l} by entering an appropriate decision state. All nonfaulty processes that make a decision are required to choose the same value. For the purpose of the impossibility proof, we require only that some process eventually make a decision. (Of course, any algorithm of interest would require that all nonfaulty processes make a decision.) The trivial solution in which, say, 0 is always chosen is ruled out by stipulating that both 0 and I are possible decision values, although perhaps for different initial configurations.
 
-Our system model is rather strong so as to make our impossibility proof as widely applicable as possible. Processes are modeled as automata (with possibly infinitely many states) that communicate by means of messages. In one atomic step, a process can attempt to receive a message, perform local computation on the basis of
-376
-whether or not a message was delivered to it (and if so, which one), and send an arbitrary but finite set of messages to other processes. In particular, an "atomic broadcast" capability is assumed, so a process can send the same message in one step to all other processes with the knowledge that if any nonfaulty process receives the message, then all the nonfaulty processes will. Every message is eventually delivered as long as the destination process makes infinitely many attempts to receive, but messages can be delayed, arbitrarily long, and delivered out of order.
+Our system model is rather strong so as to make our impossibility proof as widely applicable as possible. Processes are modeled as automata (with possibly infinitely many states) that communicate by means of messages. In one atomic step, a process can attempt to receive a message, perform local computation on the basis of whether or not a message was delivered to it (and if so, which one), and send an arbitrary but finite set of messages to other processes. In particular, an "atomic broadcast" capability is assumed, so a process can send the same message in one step to all other processes with the knowledge that if any nonfaulty process receives the message, then all the nonfaulty processes will. Every message is eventually delivered as long as the destination process makes infinitely many attempts to receive, but messages can be delayed, arbitrarily long, and delivered out of order.
 
 The asynchronous commit protocols in current use all seem to have a "window of vulnerability"—an interval of time during the execution of the algorithm in which the delay or inaccessibility of a single process can cause the entire algorithm to wait indefinitely. It follows from our impossibility result that every commit protocol has such a "window," confirming a widely believed tenet in the folklore.
 
@@ -56,7 +57,11 @@ The asynchronous commit protocols in current use all seem to have a "window of v
 A consensus protocol P is an asynchronous system of N processes (N 2 2). Each process p has a one-bit input register XP, an output register Yp with values in {b, 0, l}, and an unbounded amount of internal storage. The values in the input and output registers, together with the program counter and internal storage, comprise the internal state. Initial states prescribe fixed starting values for all but the input register; in particular, the output register starts with value b. The states in which the output register has value 0 or I are distinguished as being decision states. p acts deterministically according to a transition function. The transition function cannot change the value of the output register once the process has reached a decision state; that is, the output register is "write-once." The entire system P is specified by the transition functions associated with each of the processes and the initial values of the input registers.
 
 Processes communicate by sending each other messages. A message is a pair (p, m), where p is the name of the destination process and m is a "message value" from a fixed universe M. The message system maintains a multiset, called the message buffer, of messages that have been sent but not yet delivered. It supports two abstract operations:
-send(p, m): Places (p, m) in the message buffer; receive(p): Deletes some message (p, m) from the buffer and returns m, in which case we say (p, m) is delivered, or returns the special null marker Ø and leaves the buffer unchanged.
+
+send(p, m): Places (p, m) in the message buffer;
+
+receive(p): Deletes some message (p, m) from the buffer and returns m, in which case we say (p, m) is delivered, or returns the special null marker Ø and leaves the buffer unchanged.
+
 Thus, the message system acts nondeterministically, subject only to the condition that if receive(p) is performed infinitely many times, then every message (p, m) in the message buffer is eventually delivered. In particular, the message system is allowed to return Ø a finite number of times in response to receive( p), even though a message (p, m) is present in the buffer.
 
 A configuration of the system consists of the internal state of each process, together with the contents of the message buffer. An initial configuration is one in which each process starts at an initial state and the message buffer is empty.
@@ -66,14 +71,18 @@ A step takes one configuration to another and consists of a primitive step by a 
 	 	FIGURE I
 call an event. (This "event" should be thought of as the receipt of m by p.) e(C) denotes the resulting configuration, and we say that e can be applied to C. Note that the event (p, Ø) can always be applied to C, so it is always possible for a process to take another step.
 
-A schedule from C is a finite or infinite sequence c of events that can be applied, in turn, starting from C. The associated sequence of steps is called a run. If is finite, we let c(c) denote the resulting configuration, which is said to be reachable from C. A configuration reachable from some initial configuration is said to be accessible. Hereafter, all configurations mentioned are assumed to be accessible. The following lemma expresses a "commutativity" property of schedules.
+A schedule from C is a finite or infinite sequence c of events that can be applied, in turn, starting from C. The associated sequence of steps is called a run. If is finite, we let c(c) denote the resulting configuration, which is said to be reachable from C. A configuration reachable from some initial configuration is said to be accessible. Hereafter, all configurations mentioned are assumed to be accessible. 
+
+The following lemma expresses a "commutativity" property of schedules.
 
 LEMMA l. Suppose that from some configuration C, the schedules UI, lead to configurations Cl, G, respectively. If the sets ofprocesses taking steps in and 62, respectively, are disjoint, then can be applied to Cl and can be applied to G, and both lead to the same configuration G. (See Figure I. )
 
 PROOF. The result follows at once from the system definition, since and  do not interact.  
 
 A configuration C has decision value v if some process p is in a decision state with Yp = v. A consensus protocol is partially correct if it satisfies two conditions:
+
 (l) No accessible configuration has more than one decision value.
+
 (2) For each v e {0, l}, some accessible configuration has decision value v.
 
 A process p is nonfaulty in a run provided that it takes infinitely many steps, and it is faulty otherwise. A run is admissible provided that at most one process is faulty and that all messages sent to nonfaulty processes are eventually received.
@@ -87,13 +96,13 @@ THEOREM l. No consensus protocol is totally correct in spite ofone fault.
 PROOF. Assume to the contrary that P is a consensus protocol that is totally correct in spite of one fault. We prove a sequence of lemmas which eventually lead to a contradiction.
 010
 
-The basic idea is to show circumstances under which the protocol remains
- 
-configuration in which the decision is not already predetermined. Second, we construct an admissible run that avoids ever taking a step that would commit the system to a particular decision.
-Let C be a configuration and let V be the set of decision values of configurations renohnhle from ic hivnlont if I VI =   1 let  O-valent or I-valent according to the corresponding decision value. By the total correctness of P, and the fact that there are always admissible runs, V # Ø. O LEMMA 2. P has a bivalent initial configuration.
-PROOF. Assume not. Then P must have both O-valent and I-valent initial configurations by the assumed partial correctness. Let us call two initial configurations adjacent if they differ only in the initial value XP of a single process p. Any
- 
-adjacent to the next. Hence, there must exist a 0-valent initial configuration Co adjacent to a I-valent initial configuration Cl. Let p be the process in whose initial value they differ.
+The basic idea is to show circumstances under which the protocol remains configuration in which the decision is not already predetermined. Second, we construct an admissible run that avoids ever taking a step that would commit the system to a particular decision.
+
+Let C be a configuration and let V be the set of decision values of configurations renohnhle from ic hivnlont if I VI =   1 let  O-valent or I-valent according to the corresponding decision value. By the total correctness of P, and the fact that there are always admissible runs, V # Ø. O 
+
+**LEMMA 2. P has a bivalent initial configuration.**
+
+PROOF. Assume not. Then P must have both O-valent and I-valent initial configurations by the assumed partial correctness. Let us call two initial configurations adjacent if they differ only in the initial value XP of a single process p. Any adjacent to the next. Hence, there must exist a 0-valent initial configuration Co adjacent to a I-valent initial configuration Cl. Let p be the process in whose initial value they differ.
 
 Now consider some admissible deciding run from Co in which process p takes nn etene 2nd let he the   coherinle Then he nnn1ie,A tn r.  and corresponding configurations in the two runs are identical except for the internal state of process p. It is easily shown that both runs eventually reach the same decision value. If the value is l, then Co is bivalent; otherwise, Cl is bivalent. Either case contradicts the assumed nonexistence of a bivalent initial configuration.  
 
@@ -114,12 +123,14 @@ Case 2. If p' = p, then consider any finite deciding run from Co in which p take
 Let be the corresponding schedule, and let A = a(Co). By Lemma l, ff is applicable to Di, and it leads to an i-valent configuration Ei = ff(Di), i = 0, 1. Also Distributed 
 	 	FIGURE 2
 	FIGURE 3	 
+
 by Lemma l, e(A) = Eo and e(e'(A)) = El. (See Figure 3.) Hence, A is bivalent. But this is impossible since the run to A is deciding (by assumption), so A must be univalent.
+
 In each case, we reached a contradiction, so 9 contains a bivalent configuration.  
+
 Any deciding run from a bivalent initial configuration goes to a univalent configuration, so there must be some single step that goes from a bivalent to a univalent configuration. Such a step determines the eventual decision value. We now show that it is always possible to run the system in a way that avoids such steps, leading to an admissible nondeciding run.
 
-The run is constructed in stages, starting from an initial configuration. We ensure  that the run is admissible in the following way. A queue of processes is maintained, initially in an arbitrary order, and the message buffer in a configuration is ordered according to the time the messages were sent, earliest first. Each stage consists of one or more process steps. The stage ends with the first process in the process queue taking a step in which, if its message queue was not empty at the start of the 380
-stage, its earliest message is received. This process is then moved to the back of the process queue. In any infinite sequence of such stages every process takes infinitely many steps and receives every message sent to it. The run is therefore admissible. Our problem, of course, is to do this in such a way as to avoid a decision ever being reached.
+The run is constructed in stages, starting from an initial configuration. We ensure  that the run is admissible in the following way. A queue of processes is maintained, initially in an arbitrary order, and the message buffer in a configuration is ordered according to the time the messages were sent, earliest first. Each stage consists of one or more process steps. The stage ends with the first process in the process queue taking a step in which, if its message queue was not empty at the start of the 380 stage, its earliest message is received. This process is then moved to the back of the process queue. In any infinite sequence of such stages every process takes infinitely many steps and receives every message sent to it. The run is therefore admissible. Our problem, of course, is to do this in such a way as to avoid a decision ever being reached.
 
 Let Co be a bivalent initial configuration whose existence is assured by Lemma 2. Execution begins in Co, and we ensure that every stage begins from a bivalent configuration. Suppose then that configuration C is bivalent and that process p heads the priority queue. Let m be the earliest message to p in C's message buffer, if any, and Ø otherwise. Let e = (p, m). By Lemma 3, there is a bivalent configuration C' reachable from C by a schedule in which e is the last event applied. The corresponding sequence of steps defines the stage.
 
@@ -138,9 +149,9 @@ To carry out this stage, each process broadcasts to all other processes its proc
 At this point, each process knows all of its own ancestors and the edges of G incident on them. Using this information, it computes all of the edges of G + incident on each of its ancestors. It then determines which of its ancestors belong to an initial clique of G+, that is, a clique with no incoming edges. To do this, it uses the fact that a node k is in an initial clique iff k is itself an ancestor of every node j that is an ancestor of k. Since every node in G + has at least 
 L — I predecessors, there can be only one initial clique; it has cardinality at least L, and every process that completes the second stage knows exactly the set of processes comprising it.
 
-Finally, each process makes a decision based on the initial values of the processes in the initial clique using any agreed-upon rule. Since all processes know the initial values of all members of the initial clique, they all reach the same decision. The correctness of this protocol proves the following theorem.
+Finally, each process makes a decision based on the initial values of the processes in the initial clique using any agreed-upon rule. Since all processes know the initial values of all members of the initial clique, they all reach the same decision. 
 
-Distributed 
+The correctness of this protocol proves the following theorem.
 
 THEOREM 2. There is a partially correct consensus protocol in which all nonfaulty processes always reach a decision, provided no processes die during its execution and a strict majority ofthe processes are alive initially.
 
@@ -151,6 +162,7 @@ We have shown that a natural and important problem of fault-tolerant cooperative
 ACKNOWLEDGMENT. The authors would like to thank John Guttag for helpful discussions during the initial phase of this work, Gene Stark for discussion of the results and a careful reading of the text. They also thank the referees for pointing out several places where the presentation needed improvement.
 
 ## REFERENCES
+
 l.      ATTIYA, C., DOLEV, D., AND GIL, J. Asynchronous Byzantine consensus. In Proceedings of the 3rd Annual ACM Symposium on Principles of Distributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 119-133.
 
 2.	BEN-OR, M. Another advantage of free choice: Completely asynchronous agreement protocols. In Proceedings ofthe 2nd Annual ACM Symposium on Principles ofDistributed Computing (Montreal, Quebec, Canada, Aug. 17-19). ACM, New York, 1983, pp. 27-30.

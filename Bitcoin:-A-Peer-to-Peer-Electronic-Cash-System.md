@@ -109,6 +109,7 @@ To get the probability the attacker could still catch up now, we multiply the Po
 z−k	if k≤z} k=0	k!	1	if kz
 
 **Rearranging to avoid summing the infinite tail of the distribution...**
+
 ∑z k e− 1−q/ pz−k
 1− k=0	k!
 
@@ -128,13 +129,13 @@ double AttackerSuccessProbability(double q, int z)
   
      int i, k;  
 
-    for (k = 0; k <= z; k++)  
+     for (k = 0; k <= z; k++)  
 
-    {  
+     {  
 
         double poisson = exp(-lambda);    
  
-      for (i = 1; i <= k; i++)    
+        for (i = 1; i <= k; i++)    
 
            poisson *= lambda / i;  
 

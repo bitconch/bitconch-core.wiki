@@ -61,7 +61,9 @@ Two events are concurrent if neither can causally affect the other. For example,
 ## Logical Clocks
 
 We now introduce clocks into the system. We begin with an abstract point of view in which a clock is just a way of assigning a number to an event, where the number is thought of as the time at which the event occurred. More precisely, we define a clock Ci for each process Pi to be a function which assigns a number to any event a in that process. The entire system of • clocks is represented by the function C which assigns to any event b the number C(b), where C(b) = Cj(b) if b is an event in process P). For now, we make no assumption about the relation of the numbers Ci(a) to physical time, so we can think of the clocks Ci as logical rather than physical clocks. They may be implemented by counters with no actual timing mechanism.
- 
+
+Fig.3.![](https://i1.wp.com/fsgeek.ca/wp-content/uploads/2018/02/Figure-3.png?ssl=1)
+
 We now consider what it means for such a system of clocks to be correct. We cannot base our definition of correctness on physical time, since that would require introducing clocks which keep physical time. Our definition must be based on the order in which events occur. The strongest reasonable condition is that if an event a occurs before another event b, then a should happen at an earlier time than b. We state this condition more formally as follows.
 Clock Condition. For any events a, b:
 if a — b then C(a) < C(b).

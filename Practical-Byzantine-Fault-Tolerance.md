@@ -1,9 +1,14 @@
 Appears in the Proceedings of the Third Symposium on Operating Systems Design and Implementation, New Orleans, USA, February 1999
 # Practical Byzantine Fault Tolerance
+
 Miguel Castro and Barbara Liskov
+
 Laboratory for Computer Science,
+
 Massachusetts Institute of Technology,
+
 545 Technology Square, Cambridge, MA 02139
+
 castro,liskov @lcs.mit.edu
 ## Abstract
 This paper describes a new replication algorithm that is able
@@ -20,7 +25,9 @@ of previous algorithms by more than an order of magnitude. We
 implemented a Byzantine-fault-tolerant NFS service using our
 algorithm and measured its performance. The results show that
 our service is only 3% slower than a standard unreplicated NFS.
+
 ### 1 Introduction
+
 Malicious attacks and software errors are increasingly
 common. The growing reliance of industry and government
 on online information services makes malicious
@@ -31,6 +38,7 @@ and complexity of software. Since malicious attacks and
 software errors can cause faulty nodes to exhibit Byzantine
 (i.e., arbitrary) behavior, Byzantine-fault-tolerant algorithms
 are increasingly important.
+
 This paper presents a new, practical algorithm for
 state machine replication [17, 34] that tolerates Byzantine
 faults. The algorithm offers both liveness and safety
@@ -42,6 +50,7 @@ correct according to linearizability [14, 4]. The algorithm
 works in asynchronous systems like the Internet and it
 incorporates important optimizations that enable it to
 perform efficiently.
+
 There is a significant body of work on agreement
 This researchwas supportedin part byDARPAunder contractDABT63-
 95-C-005, monitored by Army Fort Huachuca, and under contract
@@ -63,6 +72,7 @@ delaying non-faulty nodes or the communication between
 them until they are tagged as faulty and excluded from the
 replica group. Such a denial-of-service attack is generally
 easier than gaining control over a non-faulty node.
+
 Our algorithm is not vulnerable to this type of
 attack because it does not rely on synchrony for
 safety. In addition, it improves the performance of
@@ -75,6 +85,7 @@ authentication codes during normal operation; public-key
 cryptography, which was cited as the major latency [29]
 and throughput [22] bottleneck in Rampart, is used only
 when there are faults.
+
 To evaluate our approach, we implemented a replication
 library and used it to implement a real service: a
 Byzantine-fault-tolerant distributed file system that supports
@@ -83,18 +94,23 @@ the NFS protocol. We used the Andrew benchmark
 results show that our system is only 3% slower than the
 standard NFS daemon in the Digital Unix kernel during
 normal-case operation.
+
 Thus, the paper makes the following contributions:
-It describes the first state-machine replication protocol
-that correctly survives Byzantine faults in asynchronous
-networks.
-It describes a number of important optimizations that
-allow the algorithm to perform well so that it can be
-used in real systems.
-1
-It describes the implementation of a Byzantine-faulttolerant
-distributed file system.
-It provides experimental results that quantify the cost
-of the replication technique.
+
+* It describes the first state-machine replication protocol
+* that correctly survives Byzantine faults in asynchronous
+* networks.
+
+* It describes a number of important optimizations that
+* allow the algorithm to perform well so that it can be
+* used in real systems.
+
+* It describes the implementation of a Byzantine-faulttolerant
+* distributed file system.
+
+* It provides experimental results that quantify the cost
+* of the replication technique.
+
 The remainder of the paper is organized as follows.
 We begin by describing our system model, including our
 failure assumptions. Section 3 describes the problem
@@ -107,11 +123,14 @@ NFS. Section 7 presents the results of our experiments.
 Section 8 discusses related work. We conclude with a
 summary of what we have accomplished and a discussion
 of future research directions.
+
 ### 2 System Model
+
 We assume an asynchronous distributed system where
 nodes are connected by a network. The network may
 fail to deliver messages, delay them, duplicate them, or
 deliver them out of order.
+
 We use a Byzantine failure model, i.e., faulty nodes
 may behave arbitrarily, subject only to the restriction
 mentioned below. We assume independent node failures.
@@ -126,6 +145,7 @@ operating systems from different vendors. N-version
 programming, i.e., different teams of programmers
 produce different implementations, is another option for
 some services.
+
 We use cryptographic techniques to prevent spoofing
 and replays and to detect corrupted messages. Our
 messages contain public-key signatures [33], message
@@ -137,6 +157,7 @@ of signing a digest of a message and appending it to
 the plaintext of the message rather than signing the full
 message ( should be interpreted in this way). All
 replicas knowthe others’ public keys to verify signatures.
+
 We allow for a very strong adversary that can
 coordinate faulty nodes, delay communication, or delay
 correct nodes in order to cause the most damage to the
@@ -151,7 +172,9 @@ compute the information summarized by a digest from
 the digest, or find two messages with the same digest.
 The cryptographic techniques we use are thought to have
 these properties [33, 36, 32].
+
 ### 3 Service Properties
+
 Our algorithm can be used to implement any deterministic
 replicated service with a state and some operations. The
 operations are not restricted to simple reads or writes of
@@ -162,6 +185,7 @@ to invoke operations and block waiting for a reply. The
 replicated service is implemented by replicas. Clients
 and replicas are non-faulty if they follow the algorithm
 in Section 4 and if no attacker can forge their signature.
+
 The algorithm provides both safety and liveness assuming
 no more than 13 replicas are faulty. Safety means
 that the replicated service satisfies linearizability [14]
@@ -170,6 +194,7 @@ behaves like a centralized implementation that executes
 operations atomically one at a time. Safety requires the
 bound on the number of faulty replicas because a faulty
 replica can behave arbitrarily, e.g., it can destroy its state.
+
 Safety is provided regardless of how many faulty
 clients are using the service (even if they collude with
 faulty replicas): all operations performed by faulty clients
@@ -177,6 +202,7 @@ are observed in a consistent way by non-faulty clients.
 In particular, if the service operations are designed to
 preserve some invariants on the service state, faulty
 clients cannot break those invariants.
+
 The safety property is insufficient to guard against
 faulty clients, e.g., in a file system a faulty client can
 write garbage data to some shared file. However, we
@@ -189,6 +215,7 @@ a client. Since the algorithm ensures that the effects of
 access revocation operations are observed consistently by
 all clients, this provides a powerful mechanism to recover
 from attacks by faulty clients.
+
 The algorithm does not rely on synchrony to provide
 safety. Therefore, it must rely on synchrony to provide
 liveness; otherwise it could be used to implement
@@ -207,6 +234,7 @@ can be found in [4].) This is a rather weak synchrony
 assumption that is likely to be true in any real system
 provided network faults are eventually repaired, yet it
 enables us to circumvent the impossibility result in [9].
+
 The resiliency of our algorithm is optimal: 3 1 is the
 minimum number of replicas that allow an asynchronous
 system to provide the safety and liveness properties when
@@ -219,6 +247,7 @@ not faulty and, therefore, of those that responded might
 be faulty. Even so, there must still be enough responses
 that those from non-faulty replicas outnumber those from
 faulty ones, i.e., 2 . Therefore 3 .
+
 The algorithm does not address the problem of faulttolerant
 privacy: a faulty replica may leak information to
 an attacker. It is not feasible to offer fault-tolerant privacy
@@ -231,7 +260,9 @@ in the presence of a threshold of malicious replicas [13]
 for the arguments and portions of the state that are opaque
 to the service operations. We plan to investigate these
 techniques in the future.
+
 ### 4 The Algorithm
+
 Our algorithm is a form of state machine replication [17,
 34]: the service is modeled as a state machine that is
 replicated across different nodes in a distributed system.
@@ -244,6 +275,7 @@ replicas that may be faulty; although there could be
 more than 3 1 replicas, the additional replicas degrade
 performance (since more and bigger messages are being
 exchanged) without providing improved resiliency.
+
 The replicas move through a succession of configurations
 called views. In a view one replica is the primary
 and the others are backups. Views are numbered consecutively.
@@ -253,15 +285,21 @@ changes are carried out when it appears that the primary
 has failed. Viewstamped Replication [26] and Paxos [18]
 used a similar approach to tolerate benign faults (as discussed
 in Section 8.)
+
 The algorithm works roughly as follows:
+
 1. A client sends a request to invoke a service operation
 to the primary
+
 2. The primary multicasts the request to the backups
+
 3. Replicas execute the request and send a reply to the
 client
+
 4. The client waits for 1 replies from different
 replicas with the same result; this is the result of
 the operation.
+
 Like all state machine replication techniques [34],
 we impose two requirements on replicas: they must
 be deterministic (i.e., the execution of an operation in
@@ -271,6 +309,7 @@ same state. Given these two requirements, the algorithm
 ensures the safety property by guaranteeing that all nonfaulty
 replicas agree on a total order for the execution of
 requests despite failures.
+
 The remainder of this section describes a simplified
 version of the algorithm. We omit discussion of how
 nodes recover from faults due to lack of space. We
@@ -281,7 +320,9 @@ efficient scheme based on message authentication codes;
 Section 5 discusses this issue further. A detailed
 formalization of the algorithm using the I/O automaton****
 model [21] is presented in [4].
+
 **4.1 The Client**
+
 A client requests the execution of state machine
 operation by sending a REQUEST message
 to the primary. Timestamp is used to ensure exactlyonce
@@ -290,6 +331,7 @@ Timestamps for ’s requests are totally ordered such that
 later requests have higher timestamps than earlier ones;
 for example, the timestamp could be the value of the
 client’s local clock when the request is issued.
+
 Each message sent by the replicas to the client includes
 the current view number, allowing the client to track the
 view and hence the current primary. A client sends
@@ -297,16 +339,19 @@ a request to what it believes is the current primary
 using a point-to-point message. The primary atomically
 multicasts the request to all the backups using the protocol
 described in the next section.
+
 A replica sends the reply to the request directly to
 the client. The reply has the form REPLY
 where is the current view number, is the timestamp of
 the corresponding request, is the replica number, and
 is the result of executing the requested operation.
+
 The client waits for 1 replies with valid signatures
 from different replicas, and with the same and , before
 3
 accepting the result . This ensures that the result is valid,
 since at most replicas can be faulty.
+
 If the client does not receive replies soon enough, it
 broadcasts the request to all replicas. If the request has
 already been processed, the replicas simply re-send the
@@ -316,15 +361,19 @@ it relays the request to the primary. If the primary does
 not multicast the request to the group, it will eventually
 be suspected to be faulty by enough replicas to cause a
 view change.
+
 In this paper we assume that the client waits for one
 request to complete before sending the next one. But we
 can allow a client to make asynchronous requests, yet
 preserve ordering constraints on them.
+
 **4.2 Normal-Case Operation**
+
 The state of each replica includes the state of the
 service, a message log containing messages the replica
 has accepted, and an integer denoting the replica’s current
 view. We describe how to truncate the log in Section 4.3.
+
 When the primary, , receives a client request, ,
 it starts a three-phase protocol to atomically multicast
 the request to the replicas. The primary starts the
@@ -336,12 +385,14 @@ message traffic and CPUoverheads under heavy load; this
 optimization is similar to a group commit in transactional
 systems [11]. For simplicity, we ignore this optimization
 in the description below.
+
 The three phases are pre-prepare, prepare, and commit.
 The pre-prepare and prepare phases are used to totally
 order requests sent in the same view even when the
 primary, which proposes the ordering of requests, is
 faulty. The prepare and commit phases are used to ensure
 that requests that commit are totally ordered across views.
+
 In the pre-prepare phase, the primary assigns a
 sequence number, , to the request, multicasts a preprepare
 message with piggybacked to all the backups,
@@ -349,6 +400,7 @@ and appends the message to its log. The message has the
 form PRE-PREPARE , where indicates
 the view in which the message is being sent, is the
 client’s request message, and is ’s digest.
+
 Requests are not included in pre-prepare messages
 to keep them small. This is important because preprepare
 messages are used as a proof that the request was
@@ -359,27 +411,34 @@ replicas; allowing us to use a transport optimized for
 small messages for protocol messages and a transport
 optimized for large messages for large requests.
 A backup accepts a pre-prepare message provided:
-the signatures in the request and the pre-prepare
-message are correct and is the digest for ;
-it is in view ;
-it has not accepted a pre-prepare message for view
-and sequence number containing a different digest;
-the sequence number in the pre-prepare message is
-between a low water mark, , and a high water mark,
-.
+
+* the signatures in the request and the pre-prepare
+* message are correct and is the digest for ;
+
+* it is in view ;
+
+* it has not accepted a pre-prepare message for view
+* and sequence number containing a different digest;
+
+* the sequence number in the pre-prepare message is
+* between a low water mark, , and a high water mark,H.
+
 The last condition prevents a faulty primary from
 exhausting the space of sequence numbers by selecting
 a very large one. We discuss how and advance in
 Section 4.3.
+
 If backup accepts the PRE-PREPARE
 message, it enters the prepare phase by multicasting a
 PREPARE message to all other replicas and
 adds both messages to its log. Otherwise, it does nothing.
+
 A replica (including the primary) accepts prepare
 messages and adds them to its log provided their
 signatures are correct, their view number equals the
 replica’s current view, and their sequence number is
 between and .
+
 We define the predicate prepared to be true
 if and only if replica has inserted in its log: the request
 , a pre-prepare for in view with sequence number
@@ -387,6 +446,7 @@ if and only if replica has inserted in its log: the request
 the pre-prepare. The replicas verify whether the prepares
 match the pre-prepare by checking that they have the
 same view, sequence number, and digest.
+
 The pre-prepare and prepare phases of the algorithm
 guarantee that non-faulty replicas agree on a total order
 for the requests within a view. More precisely, they
@@ -405,6 +465,7 @@ not possible because the replica is not faulty. Finally, our
 assumption about the strength of message digests ensures
 that the probability that and is
 negligible.
+
 Replica multicasts a COMMIT to the
 other replicas when prepared becomes true.
 This starts the commit phase. Replicas accept commit
@@ -412,7 +473,7 @@ messages and insert them in their log provided they are
 properly signed, the view number in the message is equal
 to the replica’s current view, and the sequence number is
 between and
-4
+
 We define the committed and committed-local predicates
 as follows: committed is true if and only
 if prepared is true for all in some set of
@@ -422,6 +483,7 @@ accepted 2 1 commits (possibly including its own)
 from different replicas that match the pre-prepare for ;
 a commit matches a pre-prepare if they have the same
 view, sequence number, and digest.
+
 The commit phase ensures the following invariant: if
 committed-local is true for some non-faulty
 then committed is true. This invariant and
@@ -432,6 +494,7 @@ different views at each replica. Furthermore, it ensures
 that any request that commits locally at a non-faulty
 replica will commit at 1 or more non-faulty replicas
 eventually.
+
 Each replica executes the operation requested by
 after committed-local is true and ’s state
 reflects the sequential execution of all requests with
@@ -442,11 +505,14 @@ the requested operation, replicas send a reply to the client.
 Replicas discard requests whose timestamp is lower than
 the timestamp in the last reply they sent to the client to
 guarantee exactly-once semantics.
+
 We do not rely on ordered message delivery, and
 therefore it is possible for a replica to commit requests
 out of order. This does not matter since it keeps the preprepare,
 prepare, and commit messages logged until the
 corresponding request can be executed.
+![](https://www.researchgate.net/profile/Danny_Dolev/publication/247649220/figure/fig1/AS:340613187817492@1458219920826/Normal-case-operation-of-the-Paxos-algorithm-when-f-1-Server-0-is-the-current-leader.png)
+
 Figure 1 shows the operation of the algorithm in the
 normal case of no primary faults. Replica 0 is the primary,
 replica 3 is faulty, and is the client.
@@ -458,7 +524,9 @@ C
 2
 3
 Figure 1: Normal Case Operation
+
 **4.3 Garbage Collection**
+
 This section discusses the mechanism used to discard
 messages from the log. For the safety condition to hold,
 messages must be kept in a replica’s log until it knowsthat
@@ -469,6 +537,7 @@ messages that were discarded by all non-faulty replicas,
 it will need to be brought up to date by transferring all
 or a portion of the service state. Therefore, replicas also
 need some proof that the state is correct.
+
 Generating these proofs after executing every operation
 would be expensive. Instead, they are generated
 periodically, when a request with a sequence number divisible
@@ -476,12 +545,14 @@ by some constant (e.g., 100) is executed. We will
 refer to the states produced by the execution of these requests
 as checkpoints and we will say that a checkpoint
 with a proof is a stable checkpoint.
-Areplica maintains several logical copies of the service
+
+A replica maintains several logical copies of the service
 state: the last stable checkpoint, zero or more checkpoints
 that are not stable, and a current state. Copy-on-write
 techniques can be used to reduce the space overhead
 to store the extra copies of the state, as discussed in
 Section 6.3.
+
 The proof of correctness for a checkpoint is generated
 as follows. When a replica produces a checkpoint,
 it multicasts a message CHECKPOINT to the
@@ -493,14 +564,17 @@ them for sequence number with the same digest
 signed by different replicas (including possibly its own
 such message). These 2 1 messages are the proof of
 correctness for the checkpoint.
+
 A checkpoint with a proof becomes stable and the
 replica discards all pre-prepare, prepare, and commit
 messages with sequence number less than or equal to
 from its log; it also discards all earlier checkpoints and
 checkpoint messages.
+
 Computing the proofs is efficient because the digest
 can be computed using incremental cryptography [1] as
 discussed in Section 6.3, and proofs are generated rarely.
+
 The checkpoint protocol is used to advance the low
 and high water marks (which limit what messages will
 be accepted). The low-water mark is equal to the
@@ -509,7 +583,9 @@ water mark , where is big enough so that
 replicas do not stall waiting for a checkpoint to become
 stable. For example, if checkpoints are taken every 100
 requests, might be 200.
+
 **4.4 View Changes**
+
 The view-change protocol provides liveness by allowing
 the system to make progress when the primary fails. View
 changes are triggered by timeouts that prevent backups
@@ -521,6 +597,7 @@ receives a request and the timer is not already running.
 It stops the timer when it is no longer waiting to execute
 the request, but restarts it if at that point it is waiting to
 execute some other request.
+
 If the timer of backup expires in view , the
 backup starts a view change to move the system to
 view 1. It stops accepting messages (other than
@@ -535,6 +612,7 @@ set contains a valid pre-prepare message (without the
 corresponding client message) and 2 matching, valid
 prepare messages signed by different backups with the
 same view, sequence number, and the digest of .
+
 When the primary of view 1 receives 2 valid
 view-change messages for view 1 from other replicas,
 it multicasts a NEW-VIEW 1 message to all
@@ -543,9 +621,11 @@ messages received by the primary plus the viewchange
 message for 1 the primary sent (or would have
 sent), and is a set of pre-prepare messages (without the
 piggybacked request). is computed as follows:
+
 1. The primary determines the sequence number min-s
 of the latest stable checkpoint in and the highest
 sequence number max-s in a prepare message in .
+
 2. The primary creates a new pre-prepare message for
 view 1 for each sequence number between min-s
 and max-s. There are two cases: (1) there is at least
@@ -561,6 +641,7 @@ where is the digest of a special null request;
 a null request goes through the protocol like other
 requests, but its execution is a no-op. (Paxos [18]
 used a similar technique to fill in gaps.)
+
 Next the primary appends the messages in to its
 log. If min-s is greater than the sequence number of its
 latest stable checkpoint, the primary also inserts the proof
@@ -568,6 +649,7 @@ of stability for the checkpoint with sequence number
 min-s in its log, and discards information from the log
 as discussed in Section 4.3. Then it enters view 1: at
 this point it is able to accept messages for view 1.
+
 A backup accepts a new-view message for view 1
 if it is signed properly, if the view-change messages it
 contains are valid for view 1, and if the set is
@@ -577,11 +659,13 @@ create . Then it adds the new information to its log as
 described for the primary, multicasts a prepare for each
 message in to all the other replicas, adds these prepares
 to its log, and enters view 1.
+
 Thereafter, the protocol proceeds as described in
 Section 4.2. Replicas redo the protocol for messages
 between min-s and max-s but they avoid re-executing
 client requests (by using their stored information about
 the last reply sent to each client).
+
 A replica may be missing some request message
 or a stable checkpoint (since these are not sent in newview
 messages.) It can obtain missing information from
@@ -596,19 +680,25 @@ number of the last request that modified it. To bring
 a replica up to date, it is only necessary to send it the
 partitions where it is out of date, rather than the whole
 checkpoint.
+
 **4.5 Correctness**
+
 This section sketches the proof that the algorithm
 provides safety and liveness; details can be found in [4].
+
 **4.5.1 Safety**
+
 As discussed earlier, the algorithm provides safety if all
 non-faulty replicas agree on the sequence numbers of
 requests that commit locally.
+
 In Section 4.2, we showed that if prepared
 is true, prepared is false for any non-faulty
 replica (including ) and any such that
 . This implies that two non-faulty
 replicas agree on the sequence number of requests that
 commit locally in the same view at the two replicas.
+
 The view-change protocol ensures that non-faulty
 replicas also agree on the sequence number of requests
 that commit locally in different views at different replicas.
@@ -617,6 +707,7 @@ sequence number in view only if committed
 is true. This means that there is a set 1 containing at least
 1 non-faulty replicas such that prepared
 is true for every replica in the set.
+
 Non-faulty replicas will not accept a pre-prepare for
 view without having received a new-viewmessage
 for (since only at that point do they enter the view). But
@@ -639,7 +730,9 @@ the second case no replica in the newviewwill accept any
 message with sequence number lower than . In either
 case, the replicas will agree on the request that commits
 locally with sequence number .
+
 **4.5.2 Liveness**
+
 To provide liveness, replicas must move to a new view if
 they are unable to execute a request. But it is important
 to maximize the period of time when at least 2 1
@@ -647,6 +740,7 @@ non-faulty replicas are in the same view, and to ensure
 that this period of time increases exponentially until some
 requested operation executes. We achieve these goals by
 three means.
+
 First, to avoid starting a viewchange too soon, a replica
 that multicasts a view-change message for view 1
 waits for 2 1 view-change messages for view 1
@@ -656,12 +750,14 @@ message for 1 or before it executes a request in the
 new view that it had not executed previously, it starts the
 view change for view 2 but this time it will wait 2
 before starting a view change for view 3.
+
 Second, if a replica receives a set of 1 valid viewchange
 messages from other replicas for views greater
 than its current view, it sends a view-change message
 for the smallest view in the set, even if its timer has
 not expired; this prevents it from starting the next view
 change too late.
+
 Third, faulty replicas are unable to impede progress
 by forcing frequent view changes. A faulty replica
 cannot cause a view change by sending a view-change
@@ -672,10 +768,13 @@ sending messages or sending bad messages). However,
 because the primary of view is the replica such that
 mod , the primary cannot be faulty for more
 than consecutive views.
+
 These three techniques guarantee liveness unless
 message delays grow faster than the timeout period
 indefinitely, which is unlikely in a real system.
+
 **4.6 Non-Determinism**
+
 State machine replicas must be deterministic but many
 services involve some form of non-determinism. For
 example, the time-last-modified in NFS is set by reading
@@ -689,6 +788,7 @@ its request will be ordered relative to concurrent requests
 by other clients. Instead, the primary needs to select the
 value either independently or based on values provided
 by the backups.
+
 If the primary selects the non-deterministic value independently,
 it concatenates the value with the associated
 request and executes the three phase protocol to ensure
@@ -700,6 +800,7 @@ send the same, incorrect, value to all replicas. Therefore,
 replicas must be able to decide deterministically whether
 the value is correct (and what to do if it is not) based only
 on the service state.
+
 This protocol is adequate for most services (including
 NFS) but occasionally replicas must participate in
 selecting the value to satisfy a service’s specification.
@@ -714,12 +815,16 @@ phase can be optimized away in the common case. For
 example, if replicas need a value that is “close enough”
 to that of their local clock, the extra phase can be avoided
 when their clocks are synchronized within some delta.
+
 ### 5 Optimizations
+
 This section describes some optimizations that improve
 the performance of the algorithm during normal-case
 operation. All the optimizations preserve the liveness
 and safety properties.
+
 **5.1 Reducing Communication**
+
 We use three optimizations to reduce the cost of
 communication. The first avoids sending most large
 replies. A client request designates a replica to send
@@ -732,6 +837,7 @@ for large replies. If the client does not receive a correct
 result from the designated replica, it retransmits the
 request as usual, requesting all replicas to send full
 replies.
+
 The second optimization reduces the number of
 message delays for an operation invocation from 5
 to 4. Replicas execute a request tentatively as soon
@@ -744,12 +850,14 @@ send tentative replies to the client. The client waits for
 many, the request is guaranteed to commit eventually.
 Otherwise, the client retransmits the request and waits
 for 1 non-tentative replies.
+
 A request that has executed tentatively may abort if
 there is a view change and it is replaced by a null
 request. In this case the replica reverts its state to the
 last stable checkpoint in the new-view message or to its
 last checkpointed state (depending on which one has the
 higher sequence number).
+
 The third optimization improves the performance of
 read-only operations that do not modify the service
 state. A client multicasts a read-only request to all
@@ -765,7 +873,9 @@ client may be unable to collect 2 1 such replies if there
 are concurrent writes to data that affect the result; in this
 case, it retransmits the request as a regular read-write
 request after its retransmission timer expires.
-5.2 Cryptography
+
+### 5.2 Cryptography
+
 In Section 4, we described an algorithm that uses
 digital signatures to authenticate all messages. However,
 we actually use digital signatures only for viewchange
@@ -773,6 +883,7 @@ and new-view messages, which are sent rarely,
 and authenticate all other messages using message
 authentication codes (MACs). This eliminates the main
 performance bottleneck in previous systems [29, 22].
+
 However, MACs have a fundamental limitation relative
 to digital signatures — the inability to prove that
 a message is authentic to a third party. The algorithm
@@ -785,6 +896,7 @@ requests prepare with the same view and sequence number
 at two non-faulty replicas. The modified algorithm is
 described in [5]. Here we sketch the main implications
 of using MACs.
+
 MACs can be computed three orders of magnitude
 faster than digital signatures. For example, a 200MHz
 Pentium Pro takes 43ms to generate a 1024-bit modulus
@@ -796,6 +908,7 @@ cryptosystems that generate signatures faster, e.g.,
 elliptic curve public-key cryptosystems, but signature
 verification is slower [37] and in our algorithm each
 signature is verified many times.
+
 Each node (including active clients) shares a 16-byte
 secret session key with each replica. We compute
 message authentication codes by applying MD5 to the
@@ -806,6 +919,7 @@ the obvious advantage of reducing the size of MACs and
 it also improves their resilience to certain attacks [27].
 This is a variant of the secret suffix method [36], which
 is secure as long as MD5 is collision resistant [27, 8].
+
 The digital signature in a replymessage is replaced by a
 single MAC, which is sufficient because these messages
 have a single intended recipient. The signatures in all
@@ -815,6 +929,7 @@ call authenticators. An authenticator has an entry for
 every replica other than the sender; each entry is the
 MAC computed with the key shared by the sender and
 the replica corresponding to the entry.
+
 The time to verify an authenticator is constant but the
 time to generate one grows linearly with the number of
 replicas. This is not a problem because we do not expect
@@ -828,6 +943,7 @@ example, in a system with 37 replicas (i.e., a system
 that can tolerate 12 simultaneous faults) an authenticator
 can still be computed much more than two orders of
 magnitude faster than a 1024-bit modulus RSA signature.
+
 The size of authenticators grows linearly with the
 number of replicas but it grows slowly: it is equal to
 30 1
@@ -835,8 +951,9 @@ number of replicas but it grows slowly: it is equal to
 RSA signature with a 1024-bit modulus for 13 (i.e.,
 systems that can tolerate up to 4 simultaneous faults),
 which we expect to be true in most configurations.
-8
-6 Implementation
+
+## 6 Implementation
+
 This section describes our implementation. First we
 discuss the replication library, which can be used as
 a basis for any replicated service. In Section 6.2 we
@@ -844,7 +961,8 @@ describe how we implemented a replicated NFS on top
 of the replication library. Then we describe how we
 maintain checkpoints and compute checkpoint digests
 efficiently.
-6.1 The Replication Library
+### 6.1 The Replication Library
+
 The client interface to the replication library consists of
 a single procedure, invoke, with one argument, an input
 buffer containing a request to invoke a state machine
@@ -853,6 +971,7 @@ execute the requested operation at the replicas and select
 the correct reply from among the replies of the individual
 replicas. It returns a pointer to a buffer containing the
 operation result.
+
 On the server side, the replication code makes a
 number of upcalls to procedures that the server part of
 the application must implement. There are procedures
@@ -865,6 +984,7 @@ a buffer containing the requested operation, executes the
 operation, and places the result in an output buffer. The
 other procedures are discussed further in Sections 6.3
 and 6.4.
+
 Point-to-point communication between nodes is implemented
 using UDP, and multicast to the group of replicas
 is implemented using UDP over IP multicast [7]. There
@@ -872,6 +992,7 @@ is a single IP multicast group for each service, which contains
 all the replicas. These communication protocols are
 unreliable; they may duplicate or lose messages or deliver
 them out of order.
+
 The algorithm tolerates out-of-order delivery and
 rejects duplicates. View changes can be used to recover
 from lost messages, but this is expensive and therefore it
@@ -885,6 +1006,7 @@ include both a portion of a stable checkpoint and missing
 messages. During view changes, replicas retransmit
 view-change messages until they receive a matching newview
 message or they move on to a later view.
+
 The replication library does not implement view
 changes or retransmissions at present. This does
 not compromise the accuracy of the results given
@@ -893,13 +1015,16 @@ completely implemented (including the manipulation of
 the timers that trigger view changes) and because we
 have formalized the complete algorithm and proved its
 correctness [4].
-6.2 BFS: A Byzantine-Fault-tolerant File System
+
+### 6.2 BFS: A Byzantine-Fault-tolerant File System
+
 We implemented BFS, a Byzantine-fault-tolerant NFS
 service, using the replication library. Figure 2 shows the
 architecture of BFS. We opted not to modify the kernel
 NFS client and server because we did not have the sources
 for the Digital Unix kernel.
-Afile system exported by the fault-tolerant NFSservice
+
+A file system exported by the fault-tolerant NFSservice
 is mounted on the client machine like any regular NFS
 file system. Application processes run unmodified and
 interact with the mounted file system through the NFS
@@ -908,30 +1033,17 @@ to mediate communication between the standard NFS
 client and the replicas. A relay receives NFS protocol
 requests, calls the invoke procedure of our replication
 library, and sends the result back to the NFS client.
-Andrew
-benchmark
-kernel NFS client
-replication
-library
-relay
-client
-replica 0
-replication
-library
-snfsd
-kernel VM
-replica n
-replication
-library
-snfsd
-kernel VM
+![Figure 2: Replicated File System](https://www.google.com.ph/url?sa=i&source=images&cd=&cad=rja&uact=8&ved=2ahUKEwj1rPeS9trcAhXabisKHbdxAisQjRx6BAgBEAU&url=https%3A%2F%2Fwww.usenix.org%2Flegacy%2Fpublications%2Flibrary%2Fproceedings%2Fosdi99%2Ffull_papers%2Fcastro%2Fcastro_html%2Fnode6.html&psig=AOvVaw0y76uYsIohofckMua-GPcb&ust=1533730670703053)
+
 Figure 2: Replicated File System Architecture.
+
 Each replica runs a user-level process with the
 replication library and our NFS V2 daemon, which we
 will refer to as snfsd (for simple nfsd). The replication
 library receives requests from the relay, interacts with
 snfsd by making upcalls, and packages NFS replies into
 replication protocol replies that it sends to the relay.
+
 We implemented snfsd using a fixed-size memorymapped
 file. All the file system data structures, e.g.,
 inodes, blocks and their free lists, are in the mapped file.
@@ -943,8 +1055,8 @@ information plus 256 bytes of data, which is used to store
 directory entries in directories, pointers to blocks in files,
 and text in symbolic links. Directories and files may also
 use indirect blocks in a way similar to Unix.
+
 Our implementation ensures that all state machine
-9
 replicas start in the same initial state and are deterministic,
 which are necessary conditions for the correctness of a
 service implemented using our protocol. The primary
@@ -955,12 +1067,14 @@ values selected for earlier requests. We do not require
 synchronous writes to implement NFS V2 protocol
 semantics because BFS achieves stability of modified
 data and meta-data through replication [20].
-6.3 Maintaining Checkpoints
+### 6.3 Maintaining Checkpoints
+
 This section describes how snfsd maintains checkpoints
 of the file system state. Recall that each replica maintains
 several logical copies of the state: the current state, some
 number of checkpoints that are not yet stable, and the last
 stable checkpoint.
+
 snfsd executes file system operations directly in the
 memory mapped file to preserve locality,and it uses copyon-
 write to reduce the space and time overhead associated
@@ -976,6 +1090,7 @@ since the checkpoint was taken, and therefore, it is
 initially empty. The record also contains the digest of
 the current state; we discuss how the digest is computed
 in Section 6.4.
+
 When a block of the memory mapped file is modified
 while executing a client request, snfsd checks the copyon-
 write bit for the block and, if it is set, stores the block’s
@@ -985,6 +1100,7 @@ with its new value and resets its copy-on-write bit.
 snfsd retains a checkpoint record until told to discard
 it via a delete checkpoint upcall, which is made by the
 replication code when a later checkpoint becomes stable.
+
 If the replication code requires a checkpoint to send
 to another replica, it calls the get checkpoint upcall. To
 obtain the value for a block, snfsd first searches for the
@@ -992,6 +1108,7 @@ block in the checkpoint record of the stable checkpoint,
 and then searches the checkpoint records of any later
 checkpoints. If the block is not in any checkpoint record,
 it returns the value from the current state.
+
 The use of the copy-on-write technique and the fact
 that we keep at most 2 checkpoints ensure that the space
 and time overheads of keeping several logical copies
@@ -999,7 +1116,8 @@ of the state are low. For example, in the Andrew
 benchmark experiments described in Section 7, the
 average checkpoint record size is only 182 blocks with a
 maximum of 500.
-6.4 Computing Checkpoint Digests
+### 6.4 Computing Checkpoint Digests
+
 snfsd computes a digest of a checkpoint state as part
 of a make checkpoint upcall. Although checkpoints
 are only taken occasionally, it is important to compute
@@ -1014,6 +1132,7 @@ state is the sum of the digests of the blocks modulo some
 large integer. In our current implementation, we use the
 512-byte blocks from the copy-on-write technique and
 compute their digest using MD5.
+
 To compute the digest for the state incrementally, snfsd
 maintains a table with a hash value for each 512-byte
 block. This hash value is obtained by applying MD5
@@ -1030,13 +1149,15 @@ value. This process is efficient provided the number of
 modified blocks is small; as mentioned above, on average
 182 blocks are modified per checkpoint for the Andrew
 benchmark.
-7 Performance Evaluation
+## 7 Performance Evaluation
+
 This section evaluates the performance of our system
 using two benchmarks: a micro-benchmark and the
 Andrewbenchmark [15]. The micro-benchmark provides
 a service-independent evaluation of the performance of
 the replication library; it measures the latency to invoke
 a null operation, i.e., an operation that does nothing.
+
 The Andrew benchmark is used to compare BFS with
 two other file systems: one is the NFS V2 implementation
 in Digital Unix, and the other is identical to BFS except
@@ -1046,10 +1167,10 @@ similar to the latency of a commercial system that is used
 daily by many users. The second comparison allows us to
 evaluate the overhead of our algorithm accurately within
 an implementation of a real service.
-7.1 Experimental Setup
+### 7.1 Experimental Setup
+
 The experiments measure normal-case behavior (i.e.,
 there are no view changes), because this is the behavior
-10
 that determines the performance of the system. All
 experiments ran with one client running two relay
 processes, and four replicas. Four replicas can tolerate
@@ -1064,12 +1185,14 @@ connected by a 10Mbit/s switched Ethernet and had DEC
 LANCE Ethernet interfaces. The switch was a DEC
 EtherWORKS 8T/TX. The experiments were run on an
 isolated network.
+
 The interval between checkpoints was 128 requests,
 which causes garbage collection to occur several times in
 any of the experiments. The maximum sequence number
 accepted by replicas in pre-prepare messages was 256
 plus the sequence number of the last stable checkpoint.
-7.2 Micro-Benchmark
+### 7.2 Micro-Benchmark
+
 The micro-benchmark measures the latency to invoke
 a null operation. It evaluates the performance of two
 implementations of a simple service with no state that
@@ -1085,13 +1208,10 @@ deviation from the median was always below 0.3% of
 the reported value. We denote each operation by a/b,
 where a and b are the sizes of the operation argument and
 result in KBytes.
-arg./res. replicated without
-(KB) read-write read-only replication
-0/0 3.35 (309%) 1.62 (98%) 0.82
-4/0 14.19 (207%) 6.98 (51%) 4.62
-0/4 8.01 (72%) 5.94 (27%) 4.66
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/20f5f8733134d87041b95b742d613051a1fb3fdb/12-Table2-1.png)
 Table 1: Micro-benchmark results (in milliseconds); the
 percentage overhead is relative to the unreplicated case.
+
 The overhead introduced by the replication library is
 due to extra computation and communication. For example,
 the computation overhead for the read-write 0/0 operation
@@ -1102,6 +1222,7 @@ the replication library introduces an extra message roundtrip,
 it sends larger messages, and it increases the number
 of messages received by each node relative to the service
 without replication.
+
 The overhead for read-only operations is significantly
 lower because the optimization discussed in Section 5.1
 reduces both computation and communication overheads.
@@ -1111,6 +1232,7 @@ For example, the computation overhead for the read-only
 the communication overhead is only 0.37ms because the
 protocol to execute read-only operations uses a single
 round-trip.
+
 Table 1 shows that the relative overhead is lower for
 the 4/0 and 0/4 operations. This is because a significant
 fraction of the overhead introduced by the replication
@@ -1124,6 +1246,7 @@ operation because the large message (the request) goes
 over the network twice and increases the cryptographic
 overhead for processing both request and pre-prepare
 messages.
+
 It is important to note that this micro-benchmark
 represents the worst case overhead for our algorithm
 because the operations perform no work and the
@@ -1136,6 +1259,7 @@ of the replication library relative to a version of the
 unreplicated service that uses MACs for authentication
 is only 243% for the read-write 0/0 operation and 4% for
 the read-only 4/0 operation.
+
 We can estimate a rough lower bound on the
 performance gain afforded by our algorithm relative to
 Rampart [30]. Reiter reports that Rampart has a latency
@@ -1156,19 +1280,21 @@ because the network accounts for a significant fraction
 of Rampart’s latency [29] and Rampart’s results were
 obtained using 300-bit modulus RSA signatures, which
 are not considered secure today unless the keys used to
-11
 generate them are refreshed very frequently.
+
 There are no published performance numbers for
 SecureRing [16] but it would be slower than Rampart
 because its algorithm has more message delays and
 signature operations in the critical path.
-7.3 Andrew Benchmark
+### 7.3 Andrew Benchmark
+
 The Andrew benchmark [15] emulates a software
 development workload. It has five phases: (1) creates
 subdirectories recursively; (2) copies a source tree; (3)
 examines the status of all the files in the tree without
 examining their data; (4) examines every byte of data in
 all the files; and (5) compiles and links the files.
+
 We use the Andrew benchmark to compare BFS with
 two other file system configurations: NFS-std, which is
 the NFS V2 implementation in Digital Unix, and BFS-nr,
@@ -1180,6 +1306,7 @@ This configuration does not write modified file system
 state to disk before replying to the client. Therefore, it
 does not implement NFS V2 protocol semantics, whereas
 both BFS and NFS-std do.
+
 Out of the 18 operations in the NFS V2 protocol only
 getattr is read-only because the time-last-accessed
 attribute of files and directories is set by operations
@@ -1191,6 +1318,7 @@ on a second version of BFS that modifies the lookup
 operation to be read-only. This modification violates
 strict Unix file system semantics but is unlikely to have
 adverse effects in practice.
+
 For all configurations, the actual benchmark code ran
 at the client workstation using the standard NFS client
 implementation in the Digital Unix kernel with the same
@@ -1198,6 +1326,7 @@ mount options. The most relevant of these options for
 the benchmark are: UDP transport, 4096-byte read and
 write buffers, allowing asynchronous client writes, and
 allowing attribute caching.
+
 We report the mean of 10 runs of the benchmark for
 each configuration. The sample standard deviation for
 the total time to run the benchmark was always below
@@ -1210,16 +1339,10 @@ Table 2 shows the results for BFS and BFS-nr. The
 comparison between BFS-strict and BFS-nr shows that
 the overhead of Byzantine fault tolerance for this service
 is low — BFS-strict takes only 26% more time to run
-BFS
-phase strict r/o lookup BFS-nr
-1 0.55 (57%) 0.47 (34%) 0.35
-2 9.24 (82%) 7.91 (56%) 5.08
-3 7.24 (18%) 6.45 (6%) 6.11
-4 8.77 (18%) 7.87 (6%) 7.41
-5 38.68 (20%) 38.38 (19%) 32.12
-total 64.48 (26%) 61.07 (20%) 51.07
+![](http://www.pmg.lcs.mit.edu/papers/osdi99_html/table2.jpeg)
 Table 2: Andrew benchmark: BFS vs BFS-nr. The times
 are in seconds.
+
 the complete benchmark. The overhead is lower than
 what was observed for the micro-benchmarks because
 the client spends a significant fraction of the elapsed time
@@ -1233,6 +1356,7 @@ operations; the first two phases have a higher relative
 overhead because the client spends approximately 40%
 of the total time computing between operations, whereas
 it spends approximately 70% during the last three phases.
+
 The table shows that applying the read-only optimization
 to lookup improves the performance of BFS significantly
 and reduces the overhead relative to BFS-nr
@@ -1241,16 +1365,11 @@ the first four phases because the time spent waiting for
 lookup operations to complete in BFS-strict is at least
 20% of the elapsed time for these phases, whereas it is
 less than 5% of the elapsed time for the last phase.
-BFS
-phase strict r/o lookup NFS-std
-1 0.55 (-69%) 0.47 (-73%) 1.75
-2 9.24 (-2%) 7.91 (-16%) 9.46
-3 7.24 (35%) 6.45 (20%) 5.36
-4 8.77 (32%) 7.87 (19%) 6.60
-5 38.68 (-2%) 38.38 (-2%) 39.35
-total 64.48 (3%) 61.07 (-2%) 62.52
+![](http://www.pmg.lcs.mit.edu/papers/osdi99_html/table3.jpeg)
+
 Table 3: Andrew benchmark: BFS vs NFS-std. The
 times are in seconds.
+
 Table 3 shows the results for BFS vs NFS-std. These
 results show that BFS can be used in practice — BFSstrict
 takes only 3% more time to run the complete
@@ -1260,8 +1379,8 @@ by many users, by BFS without affecting the latency
 perceived by those users. Furthermore, BFS with the
 read-only optimization for the lookup operation is
 actually 2% faster than NFS-std.
+
 The overhead of BFS relative to NFS-std is not the
-12
 same for all phases. Both versions of BFS are faster
 than NFS-std for phases 1, 2, and 5 but slower for the
 other phases. This is because during phases 1, 2, and 5 a
@@ -1274,7 +1393,8 @@ disk whereas BFS achieves stability with lower latency
 using replication (as in Harp [20]). NFS-std is faster than
 BFS (and BFS-nr) in phases 3 and 4 because the client
 issues no synchronous operations during these phases.
-8 RelatedWork
+## 8 RelatedWork
+
 Most previous work on replication techniques ignored
 Byzantine faults or assumed a synchronous system
 model (e.g., [17, 26, 18, 34, 6, 10]). Viewstamped
@@ -1287,6 +1407,7 @@ trigger view changes and select primaries. Furthermore,
 our system uses viewchanges only to select a newprimary
 but never to select a different set of replicas to form the
 new view as in [26, 18].
+
 Some agreement and consensus algorithms tolerate
 Byzantine faults in asynchronous systems (e.g,[2, 3, 24]).
 However, they do not provide a complete solution for
@@ -1296,11 +1417,13 @@ are too slow to be used in practice. Our algorithm
 during normal-case operation is similar to the Byzantine
 agreement algorithm in [2] but that algorithm is unable
 to survive primary failures.
+
 The two systems that are most closely related to our
 work are Rampart [29, 30, 31, 22] and SecureRing [16].
 They implement state machine replication but are more
 than an order of magnitude slower than our system and,
 most importantly, they rely on synchrony assumptions.
+
 Both Rampart and SecureRing must exclude faulty
 replicas from the group to make progress (e.g., to remove
 a faulty primary and elect a new one), and to perform
@@ -1316,6 +1439,7 @@ gains control over a single replica but does not change
 its behavior in any detectable way; then it slows correct
 replicas or the communication between them until enough
 are excluded from the group.
+
 To reduce the probability of misclassification, failure
 detectors can be calibrated to delay classifying a replica
 as faulty. However, for the probability to be negligible
@@ -1324,6 +1448,7 @@ example, if the primary has actually failed, the group will
 be unable to process client requests until the delay has
 expired. Our algorithm is not vulnerable to this problem
 because it never needs to exclude replicas from the group.
+
 Phalanx [23, 25] applies quorum replication techniques
 [12] to achieve Byzantine fault-tolerance in asynchronous
 systems. This work does not provide generic
@@ -1344,13 +1469,15 @@ by only a subset of replicas. But this approach to scalability
 is expensive: it requires 4 1 to tolerate
 faults; each replica needs a copy of the state; and the load
 on each replica decreases slowly with (it is O 1 ).
-9 Conclusions
+## 9 Conclusions
+
 This paper has described a new state-machine replication
 algorithm that is able to tolerate Byzantine faults and can
 be used in practice: it is the first to work correctly in
 an asynchronous system like the Internet and it improves
 the performance of previous algorithms by more than an
 order of magnitude.
+
 The paper also described BFS, a Byzantine-faulttolerant
 implementation of NFS. BFS demonstrates that
 it is possible to use our algorithm to implement real
@@ -1362,12 +1489,12 @@ optimizations, including replacing public-key signatures
 by vectors of message authentication codes, reducing
 the size and number of messages, and the incremental
 checkpoint-management techniques.
+
 One reason why Byzantine-fault-tolerant algorithms
 will be important in the future is that they can allow
 systems to continue to work correctly even when there
 are software errors. Not all errors are survivable;
 our approach cannot mask a software error that occurs
-13
 at all replicas. However, it can mask errors that
 occur independently at different replicas, including
 nondeterministic software errors, which are the most
@@ -1375,6 +1502,7 @@ problematic and persistent errors since they are the
 hardest to detect. In fact, we encountered such a software
 bug while running our system, and our algorithmwas able
 to continue running correctly in spite of it.
+
 There is still muchwork to do on improving our system.
 One problem of special interest is reducing the amount
 of resources required to implement our algorithm. The
@@ -1383,104 +1511,143 @@ as witnesses that are involved in the protocol only when
 some full replica fails. We also believe that it is possible
 to reduce the number of copies of the state to 1 but
 the details remain to be worked out.
-Acknowledgments
+
+**Acknowledgments**
+
 We would like to thank Atul Adya, Chandrasekhar
 Boyapati, Nancy Lynch, Sape Mullender, AndrewMyers,
 Liuba Shrira, and the anonymous referees for their helpful
 comments on drafts of this paper.
-References
+
+**References**
+
 [1] M. Bellare and D. Micciancio. A New Paradigm for Collisionfree
 Hashing: Incrementality at Reduced Cost. In Advances in
 Cryptology – Eurocrypt 97, 1997.
+
 [2] G. Bracha and S. Toueg. Asynchronous Consensus and Broadcast
 Protocols. Journal of the ACM, 32(4), 1995.
+
 [3] R. Canneti and T. Rabin. Optimal Asynchronous Byzantine
 Agreement. Technical Report #92-15, Computer Science
 Department, Hebrew University, 1992.
+
 [4] M. Castro and B. Liskov. A Correctness Proof for a Practical
 Byzantine-Fault-Tolerant Replication Algorithm. Technical
 Memo MIT/LCS/TM-590, MIT Laboratory for Computer Science,
 1999.
+
 [5] M. Castro and B. Liskov. Authenticated Byzantine Fault
 Tolerance Without Public-Key Cryptography. Technical Memo
 MIT/LCS/TM-589, MIT Laboratory for Computer Science, 1999.
+
 [6] F. Cristian, H. Aghili, H. Strong, and D. Dolev. Atomic Broadcast:
 From Simple Message Diffusion to Byzantine Agreement. In
 International Conference on Fault Tolerant Computing, 1985.
+
 [7] S. Deering and D. Cheriton. Multicast Routing in Datagram
 Internetworks and Extended LANs. ACM Transactions on
 Computer Systems, 8(2), 1990.
+
 [8] H. Dobbertin. The Status of MD5 After a Recent Attack. RSA
 Laboratories’ CryptoBytes, 2(2), 1996.
+
 [9] M. Fischer, N. Lynch, and M. Paterson. Impossibility of
 Distributed Consensus With One Faulty Process. Journal of the
 ACM, 32(2), 1985.
+
 [10] J. Garay and Y. Moses. Fully Polynomial Byzantine Agreement
 for n 3t Processors in t+1 Rounds. SIAM Journal of Computing,
 27(1), 1998.
+
 [11] D. Gawlick and D. Kinkade. Varieties of Concurrency Control in
 IMS/VS Fast Path. Database Engineering, 8(2), 1985.
+
 [12] D. Gifford. Weighted Voting for Replicated Data. In Symposium
 on Operating Systems Principles, 1979.
+
 [13] M. Herlihy and J. Tygar. How to make replicated data secure.
 Advances in Cryptology (LNCS 293), 1988.
+
 [14] M. Herlihy and J.Wing. Axioms for Concurrent Objects. In ACM
 Symposium on Principles of Programming Languages, 1987.
+
 [15] J. Howard et al. Scale and performance in a distributed file system.
 ACM Transactions on Computer Systems, 6(1), 1988.
+
 [16] K. Kihlstrom, L. Moser, and P. Melliar-Smith. The SecureRing
 Protocols for Securing Group Communication. In Hawaii
 International Conference on System Sciences, 1998.
+
 [17] L. Lamport. Time, Clocks, and the Ordering of Events in a
 Distributed System. Commun. ACM, 21(7), 1978.
+
 [18] L. Lamport. The Part-Time Parliament. Technical Report 49,
 DEC Systems Research Center, 1989.
+
 [19] L. Lamport, R. Shostak, and M. Pease. The Byzantine Generals
 Problem. ACM Transactions on Programming Languages and
 Systems, 4(3), 1982.
+
 [20] B. Liskov et al. Replication in the Harp File System. In ACM
 Symposium on Operating System Principles, 1991.
+
 [21] N. Lynch. Distributed Algorithms. Morgan Kaufmann Publishers,
 1996.
+
 [22] D. Malkhi and M. Reiter. A High-Throughput Secure Reliable
 Multicast Protocol. In Computer Security FoundationsWorkshop,
 1996.
+
 [23] D. Malkhi and M. Reiter. Byzantine Quorum Systems. In ACM
 Symposium on Theory of Computing, 1997.
+
 [24] D. Malkhi and M. Reiter. Unreliable Intrusion Detection in
 Distributed Computations. In Computer Security Foundations
 Workshop, 1997.
+
 [25] D. Malkhi and M. Reiter. Secure and Scalable Replication in
 Phalanx. In IEEE Symposium on Reliable Distributed Systems,
 1998.
+
 [26] B. Oki and B. Liskov. Viewstamped Replication: A New Primary
 Copy Method to Support Highly-Available Distributed Systems.
 In ACM Symposium on Principles of Distributed Computing,
 1988.
+
 [27] B. Preneel and P. Oorschot. MDx-MAC and Building Fast MACs
 from Hash Functions. In Crypto 95, 1995.
+
 [28] C. Pu, A. Black, C. Cowan, and J. Walpole. A Specialization
 Toolkit to Increase the Diversity of Operating Systems. In ICMAS
 Workshop on Immunity-Based Systems, 1996.
+
 [29] M. Reiter. Secure Agreement Protocols. In ACM Conference on
 Computer and Communication Security, 1994.
+
 [30] M. Reiter. The Rampart Toolkit for Building High-Integrity
 Services. Theory and Practice in Distributed Systems (LNCS
 938), 1995.
+
 [31] M. Reiter. A Secure Group Membership Protocol. IEEE
 Transactions on Software Engineering, 22(1), 1996.
+
 [32] R. Rivest. The MD5 Message-Digest Algorithm. Internet RFC-
 1321, 1992.
+
 [33] R. Rivest, A. Shamir, and L. Adleman. A Method for
 Obtaining Digital Signatures and Public-Key Cryptosystems.
 Communications of the ACM, 21(2), 1978.
+
 [34] F. Schneider. Implementing Fault-Tolerant Services Using The
 State Machine Approach: A Tutorial. ACM Computing Surveys,
 22(4), 1990.
+
 [35] A. Shamir. How to share a secret. Communications of the ACM,
 22(11), 1979.
+
 [36] G. Tsudik. Message Authentication with One-Way Hash
 Functions. ACMComputer Communications Review, 22(5), 1992.
+
 [37] M. Wiener. Performance Comparison of Public-Key Cryptosystems.
 RSA Laboratories’ CryptoBytes, 4(1), 1998.
-14

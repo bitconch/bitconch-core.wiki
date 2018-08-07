@@ -184,7 +184,7 @@ Annual ACM Symposium on Principles ofDistributed Computing (Vancouver, B.C., Can
 
 10.	DWORK, C., LYNCH, N., AND STOCKMEYER, L. Consensus in the presence of partial synchrony. In Proceedings ofthe 3rd Annual ACM Symposium on Principles ofDistributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 103-118.
 
-l1.     FISCHER, M., AND LYNCH. N. A lower bound for the time to assure interactive consistency. Inf Proc. Lat. 145 4 (1982), 183-186.
+11.     FISCHER, M., AND LYNCH. N. A lower bound for the time to assure interactive consistency. Inf Proc. Lat. 145 4 (1982), 183-186.
 
 12.	FISCHER, M., LYNCH, N., AND PATERSON, M. Impossibility of distributed consensus with one faulty process. In Proceedings ofthe 2ndAnnual ACM SIGA CT-SIGMOD Symposium on Principles ofDatabase Systems (Atlanta, Ga., Mar. 21—23). ACM, New York, 1983, pp. 1—7.
 382

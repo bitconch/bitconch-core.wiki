@@ -103,7 +103,7 @@ hqualifieri ::= ‘private’ | ‘public’ | ‘internal’
 
 	|	‘&&’ | ‘||’ | ‘==’ | ‘!=’ | ‘>’ | ‘<’ | ‘>=’ | ‘<=’	|	@number | @address | @boolean
 
-hunopi ::= ‘+’ | ‘-’ | ‘!’
+        hunopi ::= ‘+’ | ‘-’ | ‘!’
 
 ![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/4b13d7d3abcd071619bd4834882fccda95bc7c98/3-Figure3-1.png)
 Figure 3: Syntax of the Solidity subset supported by Solidity?

@@ -1,14 +1,17 @@
-Operating	R. Stockton Gaines
+Operating	Systems	
 
-Systems	Editor
- 
+R. Stockton Gaines Editor
+
 # Time, Clocks, and the Ordering of Events in a Distributed System
+
 Leslie Lamport
+
 Massachusetts Computer Associates, Inc.
  
 The concept of one event happening before another in a distributed system is examined, and is shown to define a partial ordering of the events. A distributed algorithm is given for synchronizing a system of logical clocks which can be used to totally order the events. The use of the total ordering is illustrated with a method for solving synchronization problems. The algorithm is then specialized for synchronizing physical clocks, and a bound is derived on how far out of synchrony the clocks can become.
 
 Key Words and Phrases: distributed systems, computer networks, clock synchronization, multiprocess systems
+
 CR Categories: 4.32, 5.29
 
 ## Introduction

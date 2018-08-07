@@ -157,9 +157,9 @@ ACKNOWLEDGMENTS. The authors gratefully acknowledge the substantial contribution
 
 REFERENCES
 
-1.      DAVIES, D , AND WAKERLY, J. Synchromzation and matching redundant systems IEEE Trans on Comptrs. C-27, 6 (June 1978), 531-539.
+1       DAVIES, D , AND WAKERLY, J. Synchromzation and matching redundant systems IEEE Trans on Comptrs. C-27, 6 (June 1978), 531-539.
 
-2.      DIFFIE, W , AND HELLMAN, M. New directions in cryptography. IEEE Trans Inform. Theory IT-22, 6 (Nov 1976), 644—654
+2       DIFFIE, W , AND HELLMAN, M. New directions in cryptography. IEEE Trans Inform. Theory IT-22, 6 (Nov 1976), 644—654
 
 3	RIVEST, R.L., SHAMIR, A , AND ADLEMAN, LA A method for obtaining digital signatures and public-key cryptosystems. Comm. ACM 21, 2 (Feb 1978), 120-126.
 

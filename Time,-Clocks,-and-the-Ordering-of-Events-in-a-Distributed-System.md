@@ -22,6 +22,7 @@ General permission to make fair use in teaching or research of all or part of th
 work requires specific permission as does republication, or systematic or multiple reproduction.
 
 This work was supported by the Advanced Research Projects Agency of the Department of Defense and Rome Air Development Center. It was monitored by Rome Air Development Center under contract number F 30602-76-C-0()94.
+
 Author's address: Computer Science Laboratory, SRI International, 333 Ravenswood Ave., Menlo Park CA 94025.
 0 1978 ACM 0001-0782/78/0700-0558 $00.75
 
@@ -36,10 +37,10 @@ In this paper, we discuss the partial ordering defined by the "happened before" 
 
 Most people would probably say that an event a happened before an event b if a happened at an earlier time than b. They might justify this definition in terms of physical theories of time. However, if a system is to meet a specification correctly, then that specification must be given in terms of events observable within the system. If the specification is in terms of physical time, then the system must contain real clocks. Even if it does contain real clocks, there is still the problem that such clocks are not perfectly accurate and do not keep precise physical time. We will therefore define the "happened before" relation without using physical clocks.
 
-We begin by defining our system more precisely. We assume that the system is composed of a collection of processes. Each process consists of a sequence of events. Depending upon the application, the execution of a subprogram on a computer could be one event, or the execution of a single machine instruction could be one
-2 1
- 
-event. We are assuming that the events of a process form a sequence, where a occurs before b in this sequence if a happens before b. In other words, a single process is defined to be a set of events with an a priori total ordering. This seems to be what is generally meant by a process.) It would be trivial to extend our definition to allow a process to split into distinct subprocesses, but we will not bother to do so.
+We begin by defining our system more precisely. We assume that the system is composed of a collection of processes. Each process consists of a sequence of events. Depending upon the application, the execution of a subprogram on a computer could be one event, or the execution of a single machine instruction could be one event. We are assuming that the events of a process form a sequence, where a occurs before b in this sequence if a happens before b. In other words, a single process is defined to be a set of events with an a priori total ordering. This seems to be what is generally meant by a process.) It would be trivial to extend our definition to allow a process to split into distinct subprocesses, but we will not bother to do so.
+Fig.1.
+![](https://i2.wp.com/fsgeek.ca/wp-content/uploads/2018/02/Figure-1.png?ssl=1)
+Fig.2.![](https://i0.wp.com/fsgeek.ca/wp-content/uploads/2018/02/Figure-2.png?ssl=1)
 
 We assume that sending or receiving a message is an event in a process. We can then define the "happened before" relation, denoted by "9", as follows.
 

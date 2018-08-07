@@ -56,7 +56,7 @@ In the spirit of previous work on type-based analysis of JavaScript programs [8]
 Solidity programs consist of a number of contract declarations. Once compiled to EVM, contracts are installed using a special kind of account-creating transaction, which allocates an address to the contract. Unlike Bitcoin, where an address is the hash of the public key of an account, Ethereum addresses can refer indistinguishably to a contract or a user public key. Similarly, there is no distinction between transactions and method calls: sending Ether to a contract will implicitly call the fallback function (the unnamed method of the Solidity contract).
 
 In fact, compiled contracts in the blockchain consist of a single entry point that decides depending on the incoming transaction (treated as a received message msg) which method code to invoke. The methods of a Solidity contract have access to ambient global variables that contain information about the contract (such as the current balance of the contract in this.balance), the transaction used to invoke the contract’s method (such as the source address in msg.sender and the amount of Ether received in msg.value), or the block in which the invoking transaction is mined (such as the miner’s timestamp in block.timestamp).
-
+```
 	hsolidityi ::= (hcontracti)*	hstatementi ::= ε
 
 	|	htypei @identifier (‘=’ hexpressioni)? (*decl*)
@@ -104,7 +104,7 @@ hqualifieri ::= ‘private’ | ‘public’ | ‘internal’
 	|	‘&&’ | ‘||’ | ‘==’ | ‘!=’ | ‘>’ | ‘<’ | ‘>=’ | ‘<=’	|	@number | @address | @boolean
 
         hunopi ::= ‘+’ | ‘-’ | ‘!’
-
+```
 ![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/4b13d7d3abcd071619bd4834882fccda95bc7c98/3-Figure3-1.png)
 Figure 3: Syntax of the Solidity subset supported by Solidity?
 

@@ -97,19 +97,13 @@ normal-case operation.
 
 Thus, the paper makes the following contributions:
 
-* It describes the first state-machine replication protocol
-* that correctly survives Byzantine faults in asynchronous
-* networks.
+* It describes the first state-machine replication protocol that correctly survives Byzantine faults in asynchronous networks.
 
-* It describes a number of important optimizations that
-* allow the algorithm to perform well so that it can be
-* used in real systems.
+* It describes a number of important optimizations that allow the algorithm to perform well so that it can be used in real systems.
 
-* It describes the implementation of a Byzantine-faulttolerant
-* distributed file system.
+* It describes the implementation of a Byzantine-faulttolerant distributed file system.
 
-* It provides experimental results that quantify the cost
-* of the replication technique.
+* It provides experimental results that quantify the cost of the replication technique.
 
 The remainder of the paper is organized as follows.
 We begin by describing our system model, including our

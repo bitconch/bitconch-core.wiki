@@ -132,7 +132,7 @@ Figure 4 shows an example Solidity contract and its F? translation. The only typ
 The example in Figure 4 illustrates two major pitfalls of Solidity programming. First, many contract writers fail to realize that send and its variants are not guaranteed to succeed (send returns a bool). This language feature is surprising for Solidity programmers because all other runtime errors (such as running out of gas or call stack overflows) trigger an exception. Such exceptions, including those triggered by throw, safely revert all transactions and all changes to the contract’s properties. This is not the case of send: the programmer needs to undo any side effects manually when it returns false, e.g. by writing if(!addr.send(x)) throw.
 
 The other pitfall illustrated in MyBank is reentrancy. Since transactions are also method calls, transferring funds to an-
-
+```
 contract MyBank {
 
 mapping (address ⇒ uint) balances;
@@ -170,11 +170,11 @@ function Balance() constant returns(uint) {
 	}	let balance () : Eth uint =
 
 	}	lookup store.balances msg.sender
- 
+ ```
 Figure 4: A simple bank contract in Solidity translated to F?
 
 other contract (either using send, or calling directly the fallback method) is a transfer of program control. In fact, MyBank suffers from a behavior similar to the one that allowed to drain TheDAO. Consider the malicious contract below:
-
+```
 contract Malicious {
 
 address owner; uint amount; MyBank bank;
@@ -198,11 +198,11 @@ bank.Withdraw.value(0)(amount);
 }
 
 }
-
+```
 This contract can drain the balance of a MyBank contract by calling recursively into it at a point where it transfers Ether. The attack is triggered by calling the Drain method, which deposits and immediately withdraws from MyBank. When the Withdraw method transfers the funds back, it also transfers control back to Malicious by calling into its fallback method, which in turn issues a reentrant call to Withdraw. The if condition in the second Withdraw call is still satisfied because the balance is updated only after the original call to Malicious yields control, and as a result the same amount of Ether can be transferred more than once. Further re-entrant calls are only limited by the gas supplied to the initial call to Drain. Observe also that returning from a subsequent call to the fallback method of Malicious would result in decrementing the entry in the balances mapping more than once, causing an integer underflow. A variant of the attack could corrupt the balance in this way before freely withdraw any remaining funds from the bank. Note that using send(amount) instead of msg.sender.call.value(amount) in MyBank would mitigate the attack, because unlike method calls, send allocates only 2,300 gas for the call.
 
 Using the effect system of F?, we now show how to detect some vulnerable patterns in translated contracts, such as not checking the result of external calls. The base construction is a combined exception and state monad (see [9] for details) with the following signature:
-
+```
 EST (a:Type) = h0:heap // input heap
 
 →send failed:bool // send failure flag
@@ -220,9 +220,9 @@ match f h0 b0 with
 | None, b1 →None, b1 // exception in f: no output
 
 | Some (x, h1), b1 →g x h1 b1 // run g, carry flag
-
+```
 This F? code captures the type of F? computations that return values of type a. The monad carries a send_failed flag to record whether or not a send() or external call may have failed so far. It is possible to enforce several different styles based on this monad; for instance, one may want to enforce that a contract always throws when a send fails, by essentially coding a small reference monitor into the type system. As an example, we defined the following effect based on EST:
-
+```
 effect Eth (a:Type) = EST a
 
 	(fun	  b0 →not b0) // start in non-failure state
@@ -236,7 +236,7 @@ effect Eth (a:Type) = EST a
 | None →True // exception
 
 | Some ( , h1) →no mods h0 h1)) // no writes
-
+```
 The standard library defines the post-condition of throw as (fun h0 b0 r b1 →b0=b1 ∧ is None r), and the post-condition of send as (fun h0 b0 r b1 →r == Some (b1, h0)).
 
 By typechecking extracted methods in the Eth effect, we can prevent dangerous patterns, such as an external call followed by an unconditional state update. These patterns trigger an F? typechecking error at compile time. Note that the safety condition imposed by Eth is not sufficient to prevent reentrency attacks, as there is no guarantee that the state modifications before and after an external call preserve the functional invariant of the contract. Therefore, this analysis is useful for detecting dangerous patterns and enforcing a failure handling style, but it does not replace a manual F? specification and proof for the contract.
@@ -253,7 +253,7 @@ The static analysis done by EVM? marks stack cells as either of 3 types: 1. Void
 
 Based on the static analysis, EVM? emits F? code, using variables bound in let bindings instead of stack cells. Many instructions can be eliminated in this way, so the analysis keeps an accurate account of the offsets of instructions in the remaining code. Because the instructions eliminated may incur gas charges, we precisely keep track of their fuel consumption by instrumenting the code with calls to burn, a library function whose sole effect is to accumulate gas charges, equipped with an F? type that fully captures that effect.
 
-
+```
 let x 29 = pow [0x02uy] [0xA0uy] in let x 30 = sub x 29 [0x01uy] in let x 31 = get caller () in let x 32 = land x 31 x 30 in burn 17; // opcodes SUB,CALLER,AND,PUSH1 00,SWAP1,DUP2 mstore [0x00uy] x 32;
 
 burn 9; // opcodes PUSH1 20, DUP2, DUP2
@@ -261,13 +261,13 @@ burn 9; // opcodes PUSH1 20, DUP2, DUP2
 mstore [0x20uy] [0x00uy]; burn 9; // opcodes PUSH1 40, SWAP1, SWAP2 let x 33 = sha3 [0x00uy] [0x40uy] in let x 34 = sload x 33 in burn 9; // opcodes PUSH1 60, SWAP1, DUP2
 
 mstore [0x60uy] x 34; loadLocal [0x60uy] [0x20uy] // returned value
- 
+ ```
 Figure 5: Decompiled code of Balance method in the MyBank contract, instrumented with gas consumption.
 
 Figure 5 shows the F? code decompiled from the Balance method of the MyBank contract in Fig. 4; the corresponding EVM bytecode is 396 bytes long.
 
 We wrote a reference cost model for bytecode operations that can be used to prove bounds on the gas consumption of contract methods. As an example, Fig. 6 shows a type annotation for the entry point of the MyBank contract decompiled to F? that states that a method call to the Balance function will consume at most 390 units of gas. This annotation can then be automatically discharged by F? typechecking.
-
+```
 val myBank: unit →ST word
 
 (requires (fun h →sel h mem = 0 ∧ sel h gas = 0 ∧ nonZero (eqw
@@ -287,7 +287,7 @@ mstore [0x40uy] [0x60uy];
 let x 28 = eqw [0xF8uy; 0xF8uy; 0xA9uy; 0x12uy] x 3 in burn 10; // opcode JUMPI if nonZero x 28 then begin (* offset: 165 *)
 
 ... // decompiled code of Balance method end
- 
+ ```
 Figure 6: A proof of a bound on the gas consumed by a call to the Balance method of MyBank.
 ## 4.	CONCLUSION
 Our preliminary experiments using F? to verify smart contracts suggests that the type and effect system of F? is flexible enough to capture and prove properties of interest for contract programmers. Our approach, based on shallow embeddings and typechecking within an existing verification framework, is convenient for exploring the formal verification of contracts coded in Solidity and EVM bytecode. On the other hand, static tools dedicated to these languages may be easier to use. (For instance, we miss tools to explain F? typechecking errors in simple source-code terms.)

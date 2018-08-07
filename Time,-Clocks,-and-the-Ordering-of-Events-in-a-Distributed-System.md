@@ -117,7 +117,7 @@ Each process maintains its own request queue which is never seen by any other pr
 
 The algorithm is then defined by the following five rules. For convenience, the actions defined by each rule are assumed to form a single event.
 
-I. To request the resource, process PI sends the message Tm:Pi requests resource to every other process, and puts that message on its request queue, where Tm is the timestamp of the message.
+1. To request the resource, process PI sends the message Tm:Pi requests resource to every other process, and puts that message on its request queue, where Tm is the timestamp of the message.
 
 2.	When process PJ receives the message Tm:Pi requests resource, it places it on its request queue and sends a (timestamped) acknowledgment message to Pt. 0
 
@@ -126,7 +126,7 @@ I. To request the resource, process PI sends the message Tm:Pi requests resource
 4.	When process PJ receives a Pi releases resource message, it removes any Tm:Pi requests resource message from its request queue.
 
 5.	Process Pi is granted the resource when the following two conditions are satisfied: (i) There is a Tm:Pt requests resource message in its request queue which is ordered before any other request in its queue by the relation -9. (To define the relation "2*" for messages, we identify a message with the event of sending it.) (ii) Pi has received a message from every other process timestamped later than Tm. 
-6.      Note that conditions (i) and (ii) of rule 5 are tested locally by Pi.
+6      Note that conditions (i) and (ii) of rule 5 are tested locally by Pi.
 It is easy to verify that the algorithm defined by these rules satisfies conditions I—Ill. First of all, observe that condition (ii) of rule 5, together with the assumption that messages are received in order, guarantees that Pi has learned about all requests which preceded its current
 This acknowledgment message need not be sent if Pj has already sent a message to Pi timestamped later than 
  ' If Pi < P}, then Pi need only have received a message timestamped  Tm from PI.

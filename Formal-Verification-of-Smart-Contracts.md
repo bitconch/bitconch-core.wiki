@@ -33,13 +33,17 @@ The initiator of a transaction pays a fee for its execution, measured in units o
 The integrity of the system relies on the honesty of a majority of miners: a miner may try to cheat by not running the program, or running it incorrectly, but honest miners will reject the block and fork the chain. Since the longest chain is the one considered valid, (notably for paying fees and block rewards) each miner is incentivized not to cheat, and to check each other’s work. Still, integrity only ensures that contract code is executed correctly, as specified by the EVM semantics, not that the contract behaves as intended by its programmer, which is the focus in this paper.
 
 Ethereum currently runs smart contracts that manage millions of dollars, making their security highly sensitive. For instance, a variant of a well-documented reentrancy attack was recently exploited in TheDAO [2], a contract that implements a decentralized autonomous venture capital fund, leading to the theft of more than $50M worth of Ether. Recovering the funds required a hard fork of the blockchain, contrary to the code is law premise of the system. Such attacks raise the question of whether similar bugs could be prevented by static analysis [6], before uploading contracts to Ethereum.
- 
 ![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/4b13d7d3abcd071619bd4834882fccda95bc7c98/2-Figure1-1.png)
+
 Figure 1: Overview of workflow in the Ethereum network
 
+---
+
 ![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/4b13d7d3abcd071619bd4834882fccda95bc7c98/2-Figure2-1.png)
+
 Figure 2: Outline of our verification architecture
 
+---
 In this paper, we outline a framework to analyze and formally verify Ethereum smart contracts using F? [9], a functional programming language aimed at program verification. Such contracts are generally written in Solidity [3], a JavaScript-like language, and compiled down to EVM bytecode. However, analyzing lower-level EVM code is also useful, inasmuch as the Solidity compiler may not be fully trusted, and malicious code may be crafted in bytecode instead of Solidity. While it is clearly favorable to obtain both Solidity source code and EVM bytecode for a given smart contract, we design our architecture with the assumption that the verifier may only have the bytecode. At the moment of this writing, only 396 out of 112,802 contracts have their source code available on http://etherscan.io.
 
 Our smart contract verification architecture uses a twopronged approach, summarized in Figure 2. We develop a language-based approach for verifying smart contracts, and present two prototype tools based on shallow embeddings in F? (that is, contracts are translated to F? programs that call an F? runtime library for all Ethereum operations):

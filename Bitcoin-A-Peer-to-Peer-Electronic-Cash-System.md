@@ -1,9 +1,24 @@
-# Bitcoin: A Peer-to-Peer Electronic Cash System
-Satoshi Nakamoto satoshin@gmx.com
+# <center>Bitcoin: A Peer-to-Peer Electronic Cash System</center>
+<center> Satoshi Nakamoto </center >
 
-www.bitcoin.org
+<center>satoshin@gmx.com</center >
 
-**Abstract.**  A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from one party to another without going through a financial institution.  Digital signatures provide part of the solution, but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the proof-of-work.  The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came from the largest pool of CPU power.  As long as a majority of CPU power is controlled by nodes that are not cooperating to attack the network, they'll generate the longest chain and outpace attackers.  The network itself requires minimal structure.  Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, accepting the longest proof-of-work chain as proof of what happened while they were gone.
+
+<center>www.bitcoin.org</center >
+
+```
+    **Abstract.**  A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from 
+    one party to another without going through a financial institution.  Digital signatures provide part of the solution, 
+    but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a 
+    solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing 
+    them into an ongoing chain of hash-based proof-of-work, forming a record that cannot be changed without redoing the 
+    proof-of-work.  The longest chain not only serves as proof of the sequence of events witnessed, but proof that it came 
+    from the largest pool of CPU power.  As long as a majority of CPU power is controlled by nodes that are not 
+    cooperating 
+    to attack the network, they'll generate the longest chain and outpace attackers.  The network itself requires minimal 
+    structure.  Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, 
+    accepting the longest proof-of-work chain as proof of what happened while they were gone.
+```
 
 ## 1.	Introduction
 
@@ -14,7 +29,7 @@ What is needed is an electronic payment system based on cryptographic proof inst
 ## 2.	Transactions
 
 We define an electronic coin as a chain of digital signatures.  Each owner transfers the coin to the next by digitally signing a hash of the previous transaction and the public key of the next owner and adding these to the end of the coin.  A payee can verify the signatures to verify the chain of ownership.
- 
+ ![](http://www.bitcoinpaper.info/wp-content/uploads/2014/02/bitcoin-paper-p2-img1.png)
 The problem of course is the payee can't verify that one of the owners did not double-spend the coin.  A common solution is to introduce a trusted central authority, or mint, that checks every transaction for double spending.  After each transaction, the coin must be returned to the mint to issue a new coin, and only coins issued directly from the mint are trusted not to be double-spent. The problem with this solution is that the fate of the entire money system depends on the company running the mint, with every transaction having to go through them, just like a bank.
 
 We need a way for the payee to know that the previous owners did not sign any earlier transactions.  For our purposes, the earliest transaction is the one that counts, so we don't care about later attempts to double-spend.  The only way to confirm the absence of a transaction is to be aware of all transactions.  In the mint based model, the mint was aware of all transactions and decided which arrived first.  To accomplish this without a trusted party, transactions must be publicly announced [1], and we need a system for participants to agree on a single history of the order in which they were received.  The payee needs proof that at the time of each transaction, the majority of nodes agreed it was the first received. 
@@ -22,12 +37,16 @@ We need a way for the payee to know that the previous owners did not sign any ea
 ## 3.	Timestamp Server
 
 The solution we propose begins with a timestamp server.  A timestamp server works by taking a hash of a block of items to be timestamped and widely publishing the hash, such as in a newspaper or Usenet post [2-5].  The timestamp proves that the data must have existed at the time, obviously, in order to get into the hash.  Each timestamp includes the previous timestamp in its hash, forming a chain, with each additional timestamp reinforcing the ones before it.
- 
+
+ ![](https://leanote.com/api/file/getImage?fileId=5b08eae7ab644167650007b6)
+
 ## 4.	Proof-of-Work
 
 To implement a distributed timestamp server on a peer-to-peer basis, we will need to use a proofof-work system similar to Adam Back's Hashcash [6], rather than newspaper or Usenet posts. The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits.  The average work required is exponential in the number of zero bits required and can be verified by executing a single hash.
 For our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits.  Once the CPU effort has been expended to make it satisfy the proof-of-work, the block cannot be changed without redoing the work.  As later blocks are chained after it, the work to change the block would include redoing all the blocks after it.
- 
+
+ ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsQ_9sgaKk7yKhbHuxQ-KpLardZwJSXCf1cghKGwPV9ilndQnd)
+
 The proof-of-work also solves the problem of determining representation in majority decision making.  If the majority were based on one-IP-address-one-vote, it could be subverted by anyone able to allocate many IPs.  Proof-of-work is essentially one-CPU-one-vote.  The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it.  If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains.  To modify a past block, an attacker would have to redo the proof-of-work of the block and all blocks after it and then catch up with and surpass the work of the honest nodes.  We will show later that the probability of a slower attacker catching up diminishes exponentially as subsequent blocks are added.
 
 To compensate for increasing hardware speed and varying interest in running nodes over time, the proof-of-work difficulty is determined by a moving average targeting an average number of blocks per hour.  If they're generated too fast, the 
@@ -60,26 +79,29 @@ The incentive may help encourage nodes to stay honest.  If a greedy attacker is 
 ## 7.	Reclaiming Disk Space
 
 Once the latest transaction in a coin is buried under enough blocks, the spent transactions before it can be discarded to save disk space.  To facilitate this without breaking the block's hash, transactions are hashed in a Merkle Tree [7][2][5], with only the root included in the block's hash. Old blocks can then be compacted by stubbing off branches of the tree.  The interior hashes do not need to be stored.
- 
+ ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlnbM8HMHQJqVYScI1B2FCS5kIyoRYwOYDMCwXS0eeQa113nga)
+
 A block header with no transactions would be about 80 bytes.  If we suppose blocks are generated every 10 minutes, 80 bytes * 6 * 24 * 365 = 4.2MB per year.  With computer systems typically selling with 2GB of RAM as of 2008, and Moore's Law predicting current growth of 1.2GB per year, storage should not be a problem even if the block headers must be kept in memory.
 
 ## 8.	Simplified Payment Verification
 
 It is possible to verify payments without running a full network node.  A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he's convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it's timestamped in.  He can't check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm the network has accepted it.
- 
+ ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSECS_dPZTFxZq6M-vqffC2Vm1IAjOC7shjwMK3qkJlViLvRR27Ug)
+
 As such, the verification is reliable as long as honest nodes control the network, but is more vulnerable if the network is overpowered by an attacker.  While network nodes can verify transactions for themselves, the simplified method can be fooled by an attacker's fabricated transactions for as long as the attacker can continue to overpower the network.  One strategy to protect against this would be to accept alerts from network nodes when they detect an invalid block, prompting the user's software to download the full block and alerted transactions to confirm the inconsistency.  Businesses that receive frequent payments will probably still want to run their own nodes for more independent security and quicker verification.
 
 ## 9.	Combining and Splitting Value
 
 Although it would be possible to handle coins individually, it would be unwieldy to make a separate transaction for every cent in a transfer.  To allow value to be split and combined, transactions contain multiple inputs and outputs.  Normally there will be either a single input from a larger previous transaction or multiple inputs combining smaller amounts, and at most two outputs: one for the payment, and one returning the change, if any, back to the sender.  
- 
+ ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_0cJNdD_FXxLWI4IJPC2Bb9arDL3hmmktwDAJrYSytmJTNGN7dQ)
+
 It should be noted that fan-out, where a transaction depends on several transactions, and those transactions depend on many more, is not a problem here.  There is never the need to extract a complete standalone copy of a transaction's history.
 
 ## 10.	Privacy
 
 The traditional banking model achieves a level of privacy by limiting access to information to the parties involved and the trusted third party.  The necessity to announce all transactions publicly precludes this method, but privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous.  The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone.  This is similar to the level of information released by stock exchanges, where the time and size of individual trades, the "tape", is made public, but without telling who the parties were.
  	
-## Public
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtc1Kg2B8iy6XxPAeUxOEsjc47rZOm7kIW-rZ4r3epbIRW5rXqng)
 
 As an additional firewall, a new key pair should be used for each transaction to keep them from being linked to a common owner.  Some linking is still unavoidable with multi-input transactions, which necessarily reveal that their inputs were owned by the same owner.  The risk is that if the owner of a key is revealed, linking could reveal other transactions that belonged to the same owner.
 
@@ -89,11 +111,12 @@ We consider the scenario of an attacker trying to generate an alternate chain fa
 
 The race between the honest chain and an attacker chain can be characterized as a Binomial Random Walk.  The success event is the honest chain being extended by one block, increasing its lead by +1, and the failure event is the attacker's chain being extended by one block, reducing the gap by -1.
 The probability of an attacker catching up from a given deficit is analogous to a Gambler's Ruin problem.  Suppose a gambler with unlimited credit starts at a deficit and plays potentially an infinite number of trials to try to reach breakeven.  We can calculate the probability he ever reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:
+```
 p = probability an honest node finds the next block q = probability the attacker finds the next block
 qz = probability the attacker will ever catch up from z blocks behind
 	qz=1 z	if p≤q}
 	q/ p	if pq
-
+```
 Given our assumption that p > q, the probability drops exponentially as the number of blocks the attacker has to catch up with increases.  With the odds against him, if he doesn't make a lucky lunge forward early on, his chances become vanishingly small as he falls further behind.
 
 We now consider how long the recipient of a new transaction needs to wait before being sufficiently certain the sender can't change the transaction.  We assume the sender is an attacker who wants to make the recipient believe he paid him for a while, then switch it to pay back to himself after some time has passed.  The receiver will be alerted when that happens, but the sender hopes it will be too late.
@@ -101,20 +124,20 @@ We now consider how long the recipient of a new transaction needs to wait before
 The receiver generates a new key pair and gives the public key to the sender shortly before signing.  This prevents the sender from preparing a chain of blocks ahead of time by working on it continuously until he is lucky enough to get far enough ahead, then executing the transaction at that moment.  Once the transaction is sent, the dishonest sender starts working in secret on a parallel chain containing an alternate version of his transaction.
 
 The recipient waits until the transaction has been added to a block and z blocks have been linked after it.  He doesn't know the exact amount of progress the attacker has made, but assuming the honest blocks took the average expected time per block, the attacker's potential progress will be a Poisson distribution with expected value:
-
+```
 =z q p
-
+```
 To get the probability the attacker could still catch up now, we multiply the Poisson density for each amount of progress he could have made by the probability he could catch up from that point:
-
+```
 z−k	if k≤z} k=0	k!	1	if kz
-
+```
 **Rearranging to avoid summing the infinite tail of the distribution...**
-
+```
 ∑z k e− 1−q/ pz−k
 1− k=0	k!
-
+```
 ### Converting to C code...
-
+```
 #include <math.h>
 
 double AttackerSuccessProbability(double q, int z)
@@ -146,7 +169,7 @@ double AttackerSuccessProbability(double q, int z)
     return sum;  
 
 }
-
+```
 **Running some results, we can see the probability drop off exponentially with z.**  
 
 q=0.1 

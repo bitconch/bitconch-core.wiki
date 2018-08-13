@@ -1,13 +1,13 @@
 # <center>Bitcoin: A Peer-to-Peer Electronic Cash System</center>
-<center> Satoshi Nakamoto </center >
+ Satoshi Nakamoto 
 
-<center>satoshin@gmx.com</center >
+satoshin@gmx.com
 
 
-<center>www.bitcoin.org</center >
+www.bitcoin.org
 
-```
-    **Abstract.**  A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from 
+
+**Abstract.**  A purely peer-to-peer version of electronic cash would allow online payments to be sent directly from 
     one party to another without going through a financial institution.  Digital signatures provide part of the solution, 
     but the main benefits are lost if a trusted third party is still required to prevent double-spending. We propose a 
     solution to the double-spending problem using a peer-to-peer network. The network timestamps transactions by hashing 
@@ -18,7 +18,7 @@
     to attack the network, they'll generate the longest chain and outpace attackers.  The network itself requires minimal 
     structure.  Messages are broadcast on a best effort basis, and nodes can leave and rejoin the network at will, 
     accepting the longest proof-of-work chain as proof of what happened while they were gone.
-```
+
 
 ## 1.	Introduction
 
@@ -45,7 +45,7 @@ The solution we propose begins with a timestamp server.  A timestamp server work
 To implement a distributed timestamp server on a peer-to-peer basis, we will need to use a proofof-work system similar to Adam Back's Hashcash [6], rather than newspaper or Usenet posts. The proof-of-work involves scanning for a value that when hashed, such as with SHA-256, the hash begins with a number of zero bits.  The average work required is exponential in the number of zero bits required and can be verified by executing a single hash.
 For our timestamp network, we implement the proof-of-work by incrementing a nonce in the block until a value is found that gives the block's hash the required zero bits.  Once the CPU effort has been expended to make it satisfy the proof-of-work, the block cannot be changed without redoing the work.  As later blocks are chained after it, the work to change the block would include redoing all the blocks after it.
 
- ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsQ_9sgaKk7yKhbHuxQ-KpLardZwJSXCf1cghKGwPV9ilndQnd)
+ ![](https://cdn-images-1.medium.com/max/1600/1*wj8onoBmsQgsCt1MspoQyA.png)
 
 The proof-of-work also solves the problem of determining representation in majority decision making.  If the majority were based on one-IP-address-one-vote, it could be subverted by anyone able to allocate many IPs.  Proof-of-work is essentially one-CPU-one-vote.  The majority decision is represented by the longest chain, which has the greatest proof-of-work effort invested in it.  If a majority of CPU power is controlled by honest nodes, the honest chain will grow the fastest and outpace any competing chains.  To modify a past block, an attacker would have to redo the proof-of-work of the block and all blocks after it and then catch up with and surpass the work of the honest nodes.  We will show later that the probability of a slower attacker catching up diminishes exponentially as subsequent blocks are added.
 
@@ -86,14 +86,14 @@ A block header with no transactions would be about 80 bytes.  If we suppose bloc
 ## 8.	Simplified Payment Verification
 
 It is possible to verify payments without running a full network node.  A user only needs to keep a copy of the block headers of the longest proof-of-work chain, which he can get by querying network nodes until he's convinced he has the longest chain, and obtain the Merkle branch linking the transaction to the block it's timestamped in.  He can't check the transaction for himself, but by linking it to a place in the chain, he can see that a network node has accepted it, and blocks added after it further confirm the network has accepted it.
- ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSECS_dPZTFxZq6M-vqffC2Vm1IAjOC7shjwMK3qkJlViLvRR27Ug)
+ ![](https://s314.siliconimg.com/kb/content_images/2016/06/28/1119184/1467091892_950.jpg)
 
 As such, the verification is reliable as long as honest nodes control the network, but is more vulnerable if the network is overpowered by an attacker.  While network nodes can verify transactions for themselves, the simplified method can be fooled by an attacker's fabricated transactions for as long as the attacker can continue to overpower the network.  One strategy to protect against this would be to accept alerts from network nodes when they detect an invalid block, prompting the user's software to download the full block and alerted transactions to confirm the inconsistency.  Businesses that receive frequent payments will probably still want to run their own nodes for more independent security and quicker verification.
 
 ## 9.	Combining and Splitting Value
 
 Although it would be possible to handle coins individually, it would be unwieldy to make a separate transaction for every cent in a transfer.  To allow value to be split and combined, transactions contain multiple inputs and outputs.  Normally there will be either a single input from a larger previous transaction or multiple inputs combining smaller amounts, and at most two outputs: one for the payment, and one returning the change, if any, back to the sender.  
- ![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_0cJNdD_FXxLWI4IJPC2Bb9arDL3hmmktwDAJrYSytmJTNGN7dQ)
+ ![](https://cdn-images-1.medium.com/max/1600/1*bA8k-16cPqh8EUHm7DQq8w.png)
 
 It should be noted that fan-out, where a transaction depends on several transactions, and those transactions depend on many more, is not a problem here.  There is never the need to extract a complete standalone copy of a transaction's history.
 
@@ -101,7 +101,7 @@ It should be noted that fan-out, where a transaction depends on several transact
 
 The traditional banking model achieves a level of privacy by limiting access to information to the parties involved and the trusted third party.  The necessity to announce all transactions publicly precludes this method, but privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous.  The public can see that someone is sending an amount to someone else, but without information linking the transaction to anyone.  This is similar to the level of information released by stock exchanges, where the time and size of individual trades, the "tape", is made public, but without telling who the parties were.
  	
-![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtc1Kg2B8iy6XxPAeUxOEsjc47rZOm7kIW-rZ4r3epbIRW5rXqng)
+![](https://cdn-images-1.medium.com/max/1600/1*JyeNgnfv8GtHVLzjzARaKQ.png)
 
 As an additional firewall, a new key pair should be used for each transaction to keep them from being linked to a common owner.  Some linking is still unavoidable with multi-input transactions, which necessarily reveal that their inputs were owned by the same owner.  The risk is that if the owner of a key is revealed, linking could reveal other transactions that belonged to the same owner.
 

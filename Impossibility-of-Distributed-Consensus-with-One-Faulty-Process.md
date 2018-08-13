@@ -67,7 +67,7 @@ Thus, the message system acts nondeterministically, subject only to the conditio
 A configuration of the system consists of the internal state of each process, together with the contents of the message buffer. An initial configuration is one in which each process starts at an initial state and the message buffer is empty.
 
 A step takes one configuration to another and consists of a primitive step by a single process p. Let C be a configuration. The step occurs in two phases. First, receive(p) is performed on the message buffer in C to obtain a value m e M U V}. Then, depending on p's internal state in C and on m, p enters a new internal state and sends a finite set of messages to other processes. Since processes are deterministic, the step is completely determined by the pair e = (p, m), which we Distributed 
-
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/00e3756119a91432622f6982b59ecd24a1340fbe/4-Figure1-1.png)
 	 	FIGURE I
 call an event. (This "event" should be thought of as the receipt of m by p.) e(C) denotes the resulting configuration, and we say that e can be applied to C. Note that the event (p, Ø) can always be applied to C, so it is always possible for a process to take another step.
 
@@ -120,9 +120,10 @@ Call two configurations neiøhhors if one results from the other in a Ringle ste
 Case l. If p' p, then DI = e'(Do) by Lemma 1. This is impossible, since any successor of a O-valent configuration is 0-valent. (See Figure 2.)
 
 Case 2. If p' = p, then consider any finite deciding run from Co in which p takes no steps.
+
 Let be the corresponding schedule, and let A = a(Co). By Lemma l, ff is applicable to Di, and it leads to an i-valent configuration Ei = ff(Di), i = 0, 1. Also Distributed 
-	 	FIGURE 2
-	FIGURE 3	 
+![](https://ai2-s2-public.s3.amazonaws.com/figures/2017-08-08/00e3756119a91432622f6982b59ecd24a1340fbe/6-Figure2-1.png)	 	
+ 
 
 by Lemma l, e(A) = Eo and e(e'(A)) = El. (See Figure 3.) Hence, A is bivalent. But this is impossible since the run to A is deciding (by assumption), so A must be univalent.
 
@@ -163,7 +164,7 @@ ACKNOWLEDGMENT. The authors would like to thank John Guttag for helpful discussi
 
 ## REFERENCES
 
-1.      ATTIYA, C., DOLEV, D., AND GIL, J. Asynchronous Byzantine consensus. In Proceedings of the 3rd Annual ACM Symposium on Principles of Distributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 119-133.
+1.ATTIYA, C., DOLEV, D., AND GIL, J. Asynchronous Byzantine consensus. In Proceedings of the 3rd Annual ACM Symposium on Principles of Distributed Computing (Vancouver, B.C., Canada, Aug. 27-29). ACM, New York, 1984, PP. 119-133.
 
 2.	BEN-OR, M. Another advantage of free choice: Completely asynchronous agreement protocols. In Proceedings ofthe 2nd Annual ACM Symposium on Principles ofDistributed Computing (Montreal, Quebec, Canada, Aug. 17-19). ACM, New York, 1983, pp. 27-30.
 

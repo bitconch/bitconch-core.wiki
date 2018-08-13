@@ -1,22 +1,22 @@
 # Formal Verification of Smart Contracts
 
-Short Paper
+**Short Paper**
 
-Karthikeyan Bhargavan1, Antoine Delignat-Lavaud2, Cédric Fournet2,
+**Karthikeyan Bhargavan1, Antoine Delignat-Lavaud2, Cédric Fournet2,**
 
-Anitha Gollamudi3, Georges Gonthier2, Nadim Kobeissi1, Natalia Kulatova1,
+**Anitha Gollamudi3, Georges Gonthier2, Nadim Kobeissi1, Natalia Kulatova1,**
 
-Aseem Rastogi2, Thomas Sibut-Pinote1, Nikhil Swamy2,
+**Aseem Rastogi2, Thomas Sibut-Pinote1, Nikhil Swamy2,**
 
-and Santiago Zanella-Béguelin2 1
+**and Santiago Zanella-Béguelin2 1**
 
-Inria
+**Inria**
 
-{karthikeyan.bhargavan,nadim.kobeissi,natalia.kulatova,thomas.sibut-pinote}@inria.fr 2	3
+**{karthikeyan.bhargavan,nadim.kobeissi,natalia.kulatova,thomas.sibut-pinote}@inria.fr 2	3**
 
-Microsoft Research	      {antdl,fournet,gonthier,aseemr,nswamy,santiago}@microsoft.com	                                               
+**Microsoft Research	      {antdl,fournet,gonthier,aseemr,nswamy,santiago}@microsoft.com	                                               **
 
-Harvard University            agollamudi@g.harvard.edu
+**Harvard University            agollamudi@g.harvard.edu**
  
 ## ABSTRACT
 Ethereum is a framework for cryptocurrencies which uses blockchain technology to provide an open global computing platform, called the Ethereum Virtual Machine (EVM). EVM executes bytecode on a simple stack machine. Programmers do not usually write EVM code; instead, they can program in a JavaScript-like language, called Solidity, that compiles to bytecode. Since the main purpose of EVM is to execute smart contracts that manage and transfer digital assets (called Ether), security is of paramount importance. However, writing secure smart contracts can be extremely difficult: due to the openness of Ethereum, both programs and pseudonymous users can call into the public methods of other programs, leading to potentially dangerous compositions of trusted and untrusted code. This risk was recently illustrated by an attack on TheDAO contract that exploited subtle details of the EVM semantics to transfer roughly $50M worth of Ether into the control of an attacker. In this paper, we outline a framework to analyze and verify both the runtime safety and the functional correctness of Ethereum contracts by translation to F?, a functional programming language aimed at program verification.

@@ -1,6 +1,6 @@
-<center>**Graph Edge**</center>
+**Graph Edge**
 
-<center>![](http://mathworld.wolfram.com/images/eps-gif/GraphNodesEdges_1000.gif)</center>
+![](http://mathworld.wolfram.com/images/eps-gif/GraphNodesEdges_1000.gif)
 
 For an undirected graph, an unordered pair of nodes that specify a line joining these two nodes are said to form an edge. For a directed graph, the edge is an ordered pair of nodes. The terms "arc," "branch," "line," "link," and "1-simplex" are sometimes used instead of edge (e.g., Skiena 1990, p. 80; Harary 1994). Harary (1994) calls an edge of a graph a "line."
 

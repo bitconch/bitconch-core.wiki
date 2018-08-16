@@ -12,7 +12,7 @@ A Blockchain Validator is someone who is responsible for verifying transactions 
 
 ## Blockchain Validation ExplainedBlockchain Validation Explained
 
-###Blockchain Validation vs Blockchain Consensus
+### Blockchain Validation vs Blockchain Consensus
 It's important to note that “validation” and “consensus” aren’t the same thing. A Blockchain Validator performs validation by verifying that  transactions are legal (not malicious, double spends etc).
 
 However, Consensus involves determining the ordering of events in the blockchain – and coming to agreement on that order. 
@@ -22,8 +22,8 @@ Essentially, Consensus involves agreeing on the ordering of of validated transac
 
 The validation precedes the Consensus. We may very well have something that is “valid” that the network does not “agree” upon. How? Let’s go over an example.
 
-##Validation Without Consensus
-###How Are Blockchain Transactions Validated?
+## Validation Without Consensus
+### How Are Blockchain Transactions Validated?
 ```
 - Each time a transaction is made, it’s broadcasted to the entire network. Upon hearing the broadcasts, miners take a bunch of transactions, validate that they are “legitimate” – and put them into a block. (More on how in another post)
 - But miners “hear” about different transactions at different times (due to latency issues etc). Furthermore, they may simply choose different transactions to include in their block based on transaction fees. So essentially, each miner is building his own block. His block may be completely different from the rest of the miners in the network.
@@ -37,7 +37,7 @@ The validation precedes the Consensus. We may very well have something that is �
 
 Let's run through a simplified example of two miners with different blocks.
 -------
-##A Simple Bitcoin Transaction Example
+## A Simple Bitcoin Transaction Example
 
 <u></uMiner>Miner Bob &  Miner Joe</u>
 
@@ -69,14 +69,14 @@ In Proof Of Work, Miner Bob and Miner Joe compete against each other to solve a 
 
 **Food For Thought:** What if they solve it at the same time - or around the same time? That’s how a ‘fork’ can occur. And the bitcoin protocol resolves these occurrences as well. More on that later
 
-##Using Proof Of Stake (PoS) for Picking Blocks
+## Using Proof Of Stake (PoS) for Picking Blocks
 **Proof Of Stake** involves Bob and Joe putting up their coins into a “jar”.  A coin is randomly picked from the jar. If it belongs to Bob, Bob gets to add his block. If it belongs to Joe, Joe gets to add his block instead.
 
 Once the block is added, the process repeats. Both miners will listen to the network for pending transactions and create a new block. The competition goes on and on.
 
 (Don’t worry, miners aren’t trying to solve the PoW puzzles themselves. Their computers are doing most of the work) 😉
 
-##Wrapping Up - Blockchain Validators vs Miners
+## Wrapping Up - Blockchain Validators vs Miners
 As you can see, Consensus methods are primarily concerned with coming to an agreement on the ordering of events/transactions (and who gets to add them). Validation of the transactions is initially handled by the miner before they are added to the block.  And then once more by the rest of the Blockchain Validators when a block winner is picked. The miners add the block, and the Blockchain Validators verify that the block is valid. If Consensus is reached, then the network successfully moves on to the next block. (More on that in future posts)
 
 

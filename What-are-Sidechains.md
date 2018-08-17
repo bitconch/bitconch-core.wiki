@@ -1,4 +1,4 @@
-##<center>What are Sidechains?</center>
+# What are Sidechains?
 ![](https://cdn-images-1.medium.com/max/1600/1*FpGnIAeaFMhXUbbyiV4ZYg.png)
 
 Sidechains are emerging mechanisms that allow tokens and other digital assets from one blockchain to be securely used in a separate blockchain and then be moved back to the original blockchain if needed. Sidechain functionality holds tremendous potential to enhance the capabilities of existing blockchains.

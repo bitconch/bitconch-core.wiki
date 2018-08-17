@@ -1,12 +1,13 @@
 # <center>Post-quantum cryptography –dealing with the fallout of physics success</center>
-<center>
-Daniel J. Bernstein<sup>1,2</sup> and Tanja Lange<sup>1</sup>
-<sup>1</sup>Technische Universiteit Eindhoven
-<sup>2</sup>2University of Illinois at Chicago
-Abstract
-</center>
 
-##<center>Abstract</center>
+Daniel J. Bernstein<sup>1,2</sup> and Tanja Lange<sup>1</sup>
+
+<sup>1</sup>Technische Universiteit Eindhoven
+
+<sup>2</sup>2University of Illinois at Chicago
+
+
+## Abstract
 Cryptography is essential for the security of Internet communication, cars, and
 implanted medical devices. However, many commonly used cryptosystems will be
 completely broken once big quantum computers exist.
@@ -32,40 +33,25 @@ usability and flexibility without sacrificing trust.
 symmetric functions and public-key functions, depending on who has access to those
 secret values, the keys.
 
-&ensp;&ensp;In symmetric cryptography a key is known to both communicating parties. An encryptionalgorithm requires use of an encryption key kenc and the matching decryption algorithm uses the same key. Alice uses kenc to encrypt a message m into a ciphertext c for Bob; Bob then uses kenc to decrypt c obtaining m. An encryption function is called a block cipher or stream cipher depending on whether it requires m to have a fixed length (the block length) or can handle a stream of bits of arbitrary length. A block cipher can be turned into a stream cipher by defining how messages longer than one block are processed and how to fill up short messages to the block length by using a form of padding.
+&ensp;&ensp;In symmetric cryptography a key is known to both communicating parties. An encryptionalgorithm requires use of an encryption key k<sub>enc</sub> and the matching decryption algorithm uses the same key. Alice uses k<sub>enc</sub> to encrypt a message m into a ciphertext c for Bob; Bob then uses kenc to decrypt c obtaining m. An encryption function is called a block cipher or stream cipher depending on whether it requires m to have a fixed length (the block length) or can handle a stream of bits of arbitrary length. A block cipher can be turned into a stream cipher by defining how messages longer than one block are processed and how to fill up short messages to the block length by using a form of padding.
 
-&ensp;&ensp;Symmetric keys can also be used for authentication: if only Alice and Bob know kauth then Alice can apply kauth to a challenge string provided by Bob to prove that she has access to the key and Bob can verify the computation. Alice can also apply kauth to a ciphertext; this provides not only authenticity but also integrity for the message. These cryptographic functions are called message-authentication codes or just MACs.
+&ensp;&ensp;Symmetric keys can also be used for authentication: if only Alice and Bob know kauth then Alice can apply k<sub>auth</sub> to a challenge string provided by Bob to prove that she has access to the key and Bob can verify the computation. Alice can also apply k<sub>auth</sub> to a ciphertext; this provides not only authenticity but also integrity for the message. These cryptographic functions are called message-authentication codes or just MACs.
 
-&ensp;&ensp;Hash functions map strings of arbitrary length to strings of some fixed length n. In this article we consider only hash functions designed to make the following operations computationally hard: (1) given a value z in the image of h find a preimage, i.e. a string m with h(m) = z; (2) given a string m and h(m) find a second preimage, i.e. a string m0 6= m with h(m) = h(m0); and (3) find a collision, i.e. strings m 6= m0 with h(m) = h(m0). Hash functions provide compact fingerprints of messages; a small change to the message produces a completely different fingerprint. MACs are often built from hash functions.
+&ensp;&ensp;Hash functions map strings of arbitrary length to strings of some fixed length n. In this article we consider only hash functions designed to make the following operations computationally hard: (1) given a value z in the image of h find a preimage, i.e. a string m with $ h(m) = z $; (2) given a string m and h(m) find a second preimage, i.e. a string m<sup>'</sup> \neq m with $ h(m) = h(m<sup>'</sup>) $; and (3) find a collision, i.e. strings $m \neq m0 $ with $ h(m) = h(m<sup>'</sup>) $. Hash functions provide compact fingerprints of messages; a small change to the message produces a completely different fingerprint. MACs are often built from hash functions.
 
 &ensp;&ensp;In public-key cryptography each party has two keys: a public key and a private key. The private key is only known to the party while the public key can be made public. Given Alice’s public encryption key anybody can encrypt a message to her while only she is in possession of the matching private key which she uses to decrypt.
 
 &ensp;&ensp;Public-key signatures authenticate messages with public-key cryptography. A signature system has Alice perform a computation using her private signing key and the message m in a way that everybody can verify it using her public signing key but that
 
-|Name|function|pre-quantum security level|post-quantumsecurity level|
-|:---:|:----:|:----:|:----:|
-|Symmetric cryptography|
-|AES-128 [1]|block cipher|128|64 (Grover)|
-|AES-256 [1] |block cipher|256|128 (Grover)|
-|Salsa20 [2]|stream cipher|256|128 (Grover)|
-|GMAC [3]|MAC|128|128 (Grover)|
-|Poly1305 [4]|MAC|128|128 (Grover)|
-|SHA-256 [5]|hash function|256|128 (Grover)|
-|SHA-3 [6]|hash function|256|128 (Grover)|
-|Public-key cryptography|
-|RSA-3072 [7]|encryption|128|broken (Shor)|
-|RSA-3072 [7]|signature|128|broken (Shor)|
-|RSA-3072 [8]|key exchange|128|broken (Shor)|
-
 <table>
     <tr>
-        <td>**Name**</td> 
-        <td>**function**</td> 
-		 <td>**prequantumsecurity level**</td> 
-        <td>**post-quantum security level**</td> 
+        <td> Name </td> 
+        <td> function </td> 
+		 <td>prequantumsecurity level</td> 
+        <td>post-quantum security level</td> 
    </tr>
     <tr>
-        <td colspan="4">**Symmetric cryptography**</td>    
+        <td colspan="4">Symmetric cryptography</td>    
     </tr>
 	    <tr>
         <td>AES-128 [1]</td> 
@@ -112,7 +98,7 @@ secret values, the keys.
         <td>128 (Grover)</td> 
    </tr>
    <tr>
-        <td colspan="4">**Public-key cryptography**</td>    
+        <td colspan="4">Public-key cryptography</td>    
    </tr>
    <tr>
         <td>RSA-3072 [7]</td> 
@@ -152,15 +138,15 @@ secret values, the keys.
    </tr>
 </table>
 
-Table 1: Examples of widely deployed cryptographic systems and their security levels against the best pre-quantum and post-quantum attacks known. Security level b means that the best attacks use approximately 2b operations. For hash functions, “security” in this table refers to preimage security.
+Table 1: Examples of widely deployed cryptographic systems and their security levels against the best pre-quantum and post-quantum attacks known. Security level b means that the best attacks use approximately 2<sup>b</sup> operations. For hash functions, “security” in this table refers to preimage security.
 
-nobody else could have produced it. Like a MAC, a signature system ensures authenticity and integrity of the message. The key differences are that a signature can be verified by anybody using the public key, while a MAC is between the parties sharing kauth, and that only one single party could have produced a valid signature while a MAC could have been computed by Alice or Bob.
+nobody else could have produced it. Like a MAC, a signature system ensures authenticity and integrity of the message. The key differences are that a signature can be verified by anybody using the public key, while a MAC is between the parties sharing k<sub>auth</sub>, and that only one single party could have produced a valid signature while a MAC could have been computed by Alice or Bob.
 
 &ensp;&ensp;Public-key signatures are used in certificates to guarantee authenticity of websites, in passports to certify the carrier as a citizen and to ensure integrity of the stored information, and in operating system upgrades to ensure that the files originated from a trusted source and have not been modified. These files are typically very large; the signature system signs hashes of the files.
 
 &ensp;&ensp;In TLS, public-key encryption is used in a first phase for Alice and Bob to establish a shared symmetric key. Signatures guarantee the authenticity of the public keys. The bulk of the communication is then secured by symmetric cryptography using a block or stream cipher along with a MAC.
 ## 3	The apocalypse: Shor’s algorithm
-&ensp;In the popular RSA public-key system [7], the public key is a product N = pq of two secret prime numbers p,q. The security of RSA relies critically on the difficulty of finding the factors p,q of N. However, in 1994, Shor [16] introduced a fast quantum algorithm to find the prime factorization of any positive integer N.
+&ensp;In the popular RSA public-key system [7], the public key is a product $ N = pq $ of two secret prime numbers p,q. The security of RSA relies critically on the difficulty of finding the factors p,q of N. However, in 1994, Shor [16] introduced a fast quantum algorithm to find the prime factorization of any positive integer N.
 
 &ensp;There has been some research into analyzing and optimizing the exact costs of Shor’s algorithm: in particular, the number of qubits required, and the number of qubit operations required. For example, a variant of Shor’s algorithm by Beauregard [17] uses O(n3 logn) operations on 2n + 3 qubits if N = pq fits into n bits. One can reduce the number of operations to n2+o(1), at some expense in the number of qubits. One can also run many of those operations in parallel.
 

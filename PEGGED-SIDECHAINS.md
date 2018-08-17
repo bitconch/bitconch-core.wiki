@@ -39,20 +39,23 @@ We can synchronize this process by having 2 waiting periods:
 Both confirmation and contest period would be on the order of a day or a two.We can use atomic swaps to avoid this delay.
 
 If a user wants to transfer coins from the sidechain back to parent chain, they can follow the same process.The entire transfer process is demonstrated in the figure below.
+
 ![](https://cdn-images-1.medium.com/max/1600/1*kKv59wZBnxFt9F731OEB4Q.png)
+
 <center>Symmetric two-way peg</center>
+
 ## Asymmetric two-way peg:
 
 Transfer of assets from parent chain to sidechain do not require SPV-Proofs because the users of the sidechain are validators of the parent chain and are aware of the state of the parent chain whereas the parent chain is still unaware of the sidechain , so SPV-Proofs are required to transfer back. However the problem with this approach is that the sidechain validators should keep track of the state of the parent chain and reorganisation on the parent chain will cause reorganisation on the sidechain.
 
-**Assurance contracts: **This means that the miners won’t be rewarded with the sidechain’s transaction fee unless their hashpower is atleast , say, 66% of that of bitcoin.
+**Assurance contracts:** This means that the miners won’t be rewarded with the sidechain’s transaction fee unless their hashpower is atleast , say, 66% of that of bitcoin.
 
 **Time-shifted fees:** To keep the chain operational, the miners will receive the fees after some number of blocks.
 
-**Demurrage: **To encourage honest mining , the miners will be rewarded with block subsidies through demurrage.
+**Demurrage:** To encourage honest mining , the miners will be rewarded with block subsidies through demurrage.
 
-**Co-signed SPV proofs: **Introducing signers who must sign off on valid SPV proofs, watching for false proofs. This results in a direct tradeoff between centralization and security against a high-hashpower attack. Signers may be required only for high-value transfers; they may be required only when sidechain hashpower is too small .
+**Co-signed SPV proofs:** Introducing signers who must sign off on valid SPV proofs, watching for false proofs. This results in a direct tradeoff between centralization and security against a high-hashpower attack. Signers may be required only for high-value transfers; they may be required only when sidechain hashpower is too small .
 
-**FEDERATED PEG: **To implement sidechains the the bitcoin protocol has to be changed i.e. some enhancement has to be done in the bitcoin script.Instead it can be done by implementing a federated peg. This is similar to creating multi-signature off-chain transaction. The functionaries(people who are authorized to validate the transaction) validate the transaction. So trust in the functionaries is required. 3 of 5 federation ,means that atleast 3 out of the 5 functionaries in the federated peg should validate the transaction.
+**FEDERATED PEG:** To implement sidechains the the bitcoin protocol has to be changed i.e. some enhancement has to be done in the bitcoin script.Instead it can be done by implementing a federated peg. This is similar to creating multi-signature off-chain transaction. The functionaries(people who are authorized to validate the transaction) validate the transaction. So trust in the functionaries is required. 3 of 5 federation ,means that atleast 3 out of the 5 functionaries in the federated peg should validate the transaction.
 
 **Atomic Swaps:** It allows for the exchange of one cryptocurrency for another cryptocurrency without the need for a trusted third party.

@@ -10,7 +10,7 @@ SIDECHAINS!!!
 We can use sidechains for interaction between the multiple chains and to make blockchains more scalable. Let us see what these sidechains are.
 
 ## Sidechains explained:
-<center>![](https://cdn-images-1.medium.com/max/482/1*3mFgWGymSjJ5SBVLk35eTw.jpeg)</center>
+![](https://cdn-images-1.medium.com/max/482/1*3mFgWGymSjJ5SBVLk35eTw.jpeg)
 # Pegged Sidechains:
 
 Pegged sidechain is nothing but a blockchain that is attached to the parent chain (blockchain) through the two-way peg mechanism which allows bidirectional transfer of assets between the parent chain and the sidechain at a fixed deterministic exchange rate by simply reusing the existing bitcoin currency.

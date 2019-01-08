@@ -15,6 +15,12 @@ and other multi-language smart contracts.
 
 In terms of ecological construction, Bitconch built a traffic interaction platform through economic models. Developers and community leaders with a large number of customers will become trusted nodes of consensus and receive system rewards by contributing traffic. Developers without initial traffic can get more user trial opportunities with great products, because users have the motivation and enthusiasm to try various DAPP applications in order to increase social activity. Therefore, Bitconch is centered on Bit-R credit incentives, forming a synergy between developers, communities, and users, enabling Bitconch Ecology to achieve sustainable development in the future.
 
+## Contents
+- [Chapter 1 - Background and industry pain points](#-Chapter-1---Background-and-industry-pain-points)
+
+***
+
+
 ## Chapter 1 - Background and industry pain points
 ### The battle of the public chain
 The public chain can be roughly divided into two categories: big-quantity low-frequency trading and high-frequency small-micro trading. The technical requirements for scalability, security, and decentralization are different, and the application scenarios for services can be different. The matching economic models and business models are different, especially in node consensus, traffic incentives, and community governance. etc. The development of the high-frequency small-micro-transaction public chain is the most difficult, but the scope of application is also the most extensive. The Application scenario and the underlying technical requirements are shown in Figure 1.￼

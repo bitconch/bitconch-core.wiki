@@ -16,8 +16,10 @@ and other multi-language smart contracts.
 In terms of ecological construction, Bitconch built a traffic interaction platform through economic models. Developers and community leaders with a large number of customers will become trusted nodes of consensus and receive system rewards by contributing traffic. Developers without initial traffic can get more user trial opportunities with great products, because users have the motivation and enthusiasm to try various DAPP applications in order to increase social activity. Therefore, Bitconch is centered on Bit-R credit incentives, forming a synergy between developers, communities, and users, enabling Bitconch Ecology to achieve sustainable development in the future.
 
 ## Contents
-- [Chapter 1 - Background and industry pain points](#-Chapter-1---Background-and-industry-pain-points)
-
+- [Chapter 1 - Background and industry pain points](#Chapter-1---Background-and-industry-pain-points)
+  - [The battle of the public chain](#The-battle-of-the-public-chain)
+  - [Basis of the public chain - high performance](#Basis-of-the-public-chain---high-performance)
+- [Chapter 2: Innovative POR consensus Agreement](#Chapter-2---Innovative-POR-consensus-Agreement)
 ***
 
 
@@ -47,7 +49,7 @@ At present, the lack of killer applications in the blockchain field has become o
 Why should a developer with built-in traffic run his own killer application on this public chain? This problem has become a great challenge for all public chains. In the open source world of blockchain, replication and plagiarism are normalized. The first-mover advantage of technology will be quickly used by other projects as the open source of the project is used, and even on the shoulders of the predecessors to optimize and surpass. To become the mainstream public chain of the world's first echelon, not only does the underlying technology require core competitiveness in performance, but also economic models and business models that support sustainable ecological construction, attract and reward developers with their own users. Participate in ecological construction and breed more killer applications. Whether the rapid integration of users and the generation of killer applications is the key to the success of a public chain.
 The essence of commercial competition is users competition. Under the premise of low technical barriers, whether the economic model can help the value of running the certificate, whether the business model can attract developers and incentive users, and community governance effectiveness.
 
-## Chapter 2: Innovative POR consensus Agreement
+## Chapter 2 - Innovative POR consensus Agreement
 The Bitconch has released the MVP test report [1] to the world on October 3, 2018. At five distributed nodes (New York, Amsterdam, Frankfurt, Singapore, Beijing), the peak speed exceeds 120,000 TPS. It is the fastest known block chain under the same operating conditions. The purpose of this MVP test is to prove and demonstrate that the innovative PoR consensus algorithm proposed by Bitconch can be successfully implemented, and can achieve the high performance target of 100,000 TPS. MVP is an important milestone in the development of the Bitconch technology. This MVP demonstrates the synergistic effect of the two core algorithms PBFT and BLAZE in the PoR consensus. Sharding technology will be implemented step by step in future versions, which will further increase system performance.
 The high performance of the Bitconchchain benefits from the breakthrough innovative PoR consensus protocol developed by the Bitconchteam, which consists of four parts:
 * Innovative Bit-R reputation quantification system: used to select the integrity node and effectively resist centralization

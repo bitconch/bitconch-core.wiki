@@ -82,6 +82,11 @@ As shown in Figures 4(a) and (b), when new transactions Tx14 and Tx15 are genera
 Mathematical modeling of the three dimensions of user socialization, currency holding time, and computing power contribution, depicting the user's behavioral habits and activity in the blockchain world, and the credibility of participating as a node in consensus and accounting ledger and degree of power contribution are shown in Figure 5.
 In the blockchain network, the Bitconch builds the reputation Bit-R from three dimensions: social activity D, time activity T, and contribution activity C. The formulas are as follows:
 
+![1](https://cdn-images-1.medium.com/max/1600/1*tFL_ITBYOAONb2_R-U0F1g.png)
+![2](https://cdn-images-1.medium.com/max/1600/1*M_965jwmPjXippUgBrpGMA.png)
+![3](https://cdn-images-1.medium.com/max/1600/1*7CtTmgGTAHdPRxhN5Q830g.png)
+![4](https://cdn-images-1.medium.com/max/1600/1*d7QDhe6Voiw6u4Udt0U_aA.png)
+![5](https://cdn-images-1.medium.com/max/1600/1*xglRLbcNSv7bgccqbjCwxg.png)
 
 Where ω _n is the weight, within a certain time t, D(α , t) is the social activity of the node, T(β , t) is the time activity of each node, and C(γ , t) is the contribution activity. In order to allow users to have continuous activity, and to allow later comers to participate in the system more equitably and avoid the Matthew effect brought by the first mover advantage (FMA), we stipulate that Bit-R will decay over time. As shown in formula (2).
 

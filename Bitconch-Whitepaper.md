@@ -56,6 +56,9 @@ The high performance of the Bitconchchain benefits from the breakthrough innovat
 * Byzantine fault-tolerant process based on PBFT: improving consensus efficiency
 * Innovative BLAZE technology: improve parallel processing efficiency
 * SHARDING data fragmentation technology: achieve multi-node collaboration
+
+![](http://www.bitconch.io/resources/shop/default/images/pool_larg.jpg)
+
 ### 2.1 Bit-R reputation quantitative system
 The core of the blockchain technology is the consensus algorithm. The essence of the consensus algorithm is that in the distributed network, under the condition that each node does not trust each other, the Nash equilibrium game field is formed by the evidence of scarce resources, winning the trust of all parties. Quickly agree on each node and complete tasks synchronously.
 
@@ -65,11 +68,14 @@ The Bit-R reputation system proposed by Bitconch is a reputation and reputation 
 
 Figures 3(a) and (b) show the interaction between the transaction data structure
 and the social graph. Fifteen users generated 14 transactions from Tx0, Tx1 to Tx13, and built a social relationship as shown in (b). As the number of transactions Tx increases, there will be more and more edges between the nodes in the social graph, and the social network tends to mature.
-[image, image]
+
+![3(a)](http://bitconch.io/upload/image/201808/c111d342-7d8a-408b-b31f-151370d0b05d.png)
+![3(b)](http://bitconch.io/upload/image/201808/2eabad9b-86e2-441e-95af-a8ba6acdfbb9.png)
 
 As shown in Figures 4(a) and (b), when new transactions Tx14 and Tx15 are generated, where Tx14 indicates that user N1 transfers m BUSs to N4, Tx15 indicates that N5 transfers n BUSs to N1, if m>n, the credit contribution of N1, Tx14 is greater than the weight of Tx15. In addition to the impact of the transaction amount on the credit contribution, the higher the reputation value of the users N14 and N15 itself, the greater the credit contribution weight of the transaction. As transactions continue to increase, the links between the various nodes in the social graph continue to increase, providing more social data to increase reputation values.
 
-{image, image} 
+![4(a)](http://bitconch.io/upload/image/201808/6cc52f6f-7cb0-44d4-9a95-6697c2794551.png)
+![4(b)](http://bitconch.io/upload/image/201808/e648fb9b-c44c-42d2-bd58-df6548491112.png)
 
 #### Reputation Model and Mathematical Abstraction
 
@@ -78,7 +84,8 @@ In the blockchain network, the Bitconch builds the reputation Bit-R from three d
 {equation} 
 
 Where ω _n is the weight, within a certain time t, D(α , t) is the social activity of the node, T(β , t) is the time activity of each node, and C(γ , t) is the contribution activity. In order to allow users to have continuous activity, and to allow later comers to participate in the system more equitably and avoid the Matthew effect brought by the first mover advantage (FMA), we stipulate that Bit-R will decay over time. As shown in formula (2).
-{image}
+
+![formula 2](http://bitconch.io/upload/image/201808/bd0e2bc8-b2e8-4a6b-933c-9cd207135808.png)
 
 Social activity D: See formula (3). It is determined by a number of factors such as the number of friends in the social network, the frequency of interaction with friends (ie, popularity), the reputation value of the friend, and the size of the transaction. As shown in Figure 5, Tom has only a few friends with low-frequency one-way communication. There are many friends in Jack, and there are frequent interactions with friends. Some friends are high-reputation users, and they are trusted nodes with some friends. They are suitable for high-frequency offline transactions of “transaction channel”. Then Jack's D value is much higher than Tom's D value. The possibility of witch attacks has been fully examined in the mathematical abstraction of social activity, as described in Section 2.6.
 

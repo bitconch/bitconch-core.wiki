@@ -19,6 +19,7 @@ In terms of ecological construction, Bitconch built a traffic interaction platfo
 - [Chapter 1 - Background and industry pain points](#Chapter-1---Background-and-industry-pain-points)
   - [The battle of the public chain](#The-battle-of-the-public-chain)
   - [Basis of the public chain - high performance](#Basis-of-the-public-chain---high-performance)
+  - [Pain points in the public chain - ecology and users](#Pain-points-in-the-public-chain---ecology-and-users)
 - [Chapter 2: Innovative POR consensus Agreement](#Chapter-2---Innovative-POR-consensus-Agreement)
 ***
 

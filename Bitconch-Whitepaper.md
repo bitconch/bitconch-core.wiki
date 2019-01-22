@@ -21,7 +21,7 @@ In terms of ecological construction, Bitconch built a traffic interaction platfo
   - [Basis of the public chain - high performance](#Basis-of-the-public-chain---high-performance)
   - [Pain points in the public chain - ecology and users](#Pain-points-in-the-public-chain---ecology-and-users)
 - [Chapter 2: Innovative POR consensus Agreement](#Chapter-2---Innovative-POR-consensus-Agreement)
-  - [Bit-R reputation quantitative system](#Bit-R-reputation-quantitative-system)
+  - [2.1 Bit-R reputation quantitative system](#2.1-Bit-R-reputation-quantitative-system)
 ***
 
 

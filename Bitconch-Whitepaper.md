@@ -22,6 +22,7 @@ In terms of ecological construction, Bitconch built a traffic interaction platfo
   - [Pain points in the public chain - ecology and users](#Pain-points-in-the-public-chain---ecology-and-users)
 - [Chapter 2: Innovative POR consensus Agreement](#Chapter-2---Innovative-POR-consensus-Agreement)
   - [BitR reputation quantitative system](#BitR-reputation-quantitative-system)
+    - [Transaction data model and social graph establishment](#Transaction-data-model-and-social-graph establishment)
 ***
 
 

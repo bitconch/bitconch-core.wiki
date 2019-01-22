@@ -21,7 +21,7 @@ In terms of ecological construction, Bitconch built a traffic interaction platfo
   - [Basis of the public chain - high performance](#Basis-of-the-public-chain---high-performance)
   - [Pain points in the public chain - ecology and users](#Pain-points-in-the-public-chain---ecology-and-users)
 - [Chapter 2: Innovative POR consensus Agreement](#Chapter-2---Innovative-POR-consensus-Agreement)
-  - [2.1 Bit-R reputation quantitative system](#2.1-Bit-R-reputation-quantitative-system)
+  - [2.1 Bit-R reputation quantitative system](#2.1-BitR-reputation-quantitative-system)
 ***
 
 
@@ -62,7 +62,7 @@ The high performance of the Bitconchchain benefits from the breakthrough innovat
 
 ![](http://www.bitconch.io/resources/shop/default/images/pool_larg.jpg)
 
-### 2.1 Bit-R reputation quantitative system
+### 2.1 BitR reputation quantitative system
 The core of the blockchain technology is the consensus algorithm. The essence of the consensus algorithm is that in the distributed network, under the condition that each node does not trust each other, the Nash equilibrium game field is formed by the evidence of scarce resources, winning the trust of all parties. Quickly agree on each node and complete tasks synchronously.
 
 PoW, Proof of Work, the time and power of the miner is certified; PoS, Proof of Stake, the proof is the equity, calculated by the amount of money held or the age of the currency. The consensus is to be able to prove a scarce resource and thus be trusted to participate in consensus, contribute computing power, and receive rewards. The Bitconch proposes to achieve consensus by means of proof of reputation.
